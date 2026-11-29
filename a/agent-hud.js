@@ -73,6 +73,7 @@
     '#mfvAgent form button:disabled{opacity:.4;cursor:default}' +
     '#mfvAgent .ft{position:relative;display:flex;justify-content:space-between;padding:0 18px 14px;font:400 8.5px GM,ui-monospace,monospace;letter-spacing:.13em;color:#5e5e65;text-transform:uppercase;flex:none}' +
     '@media(max-height:700px){#mfvAgent .hud{height:0;margin:0;overflow:hidden;visibility:hidden}#mfvAgent .sg{padding-bottom:8px}#mfvAgent .ms{padding:12px 18px}}' +
+    '@media(max-width:900px),(pointer:coarse){#mfvAgent form input{font-size:16px;letter-spacing:.02em}}' +
     '@media(max-width:600px){#mfvAgent{right:12px;left:12px;width:auto;bottom:16px;height:min(620px,calc(100vh - 96px))}#mfvLaunch{right:14px;bottom:14px;width:60px;height:60px}}' +
     '@media(prefers-reduced-motion:reduce){#mfvLaunch .spin,#mfvLaunch .arc,#mfvAgent .hud .d1{animation:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
