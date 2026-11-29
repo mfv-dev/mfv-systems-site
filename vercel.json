@@ -3,18 +3,38 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/book",
+      "destination": "/produit-book",
+      "permanent": true
+    },
+    {
+      "source": "/stay",
+      "destination": "/produit-stay",
+      "permanent": true
+    },
+    {
+      "source": "/studio",
+      "destination": "/produit-studio",
+      "permanent": true
+    },
+    {
+      "source": "/insight",
+      "destination": "/produit-insight",
+      "permanent": true
+    },
+    {
       "source": "/blog",
       "destination": "/ressources",
       "statusCode": 301
     },
     {
       "source": "/agence",
-      "destination": "/studio",
+      "destination": "/produit-studio",
       "permanent": true
     },
     {
       "source": "/methode",
-      "destination": "/studio",
+      "destination": "/produit-studio",
       "permanent": true
     },
     {
@@ -48,6 +68,15 @@
   "headers": [
     {
       "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/a/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
