@@ -1,0 +1,15 @@
+
+.outils{padding:110px 0 30px;position:relative}
+.outils .otop{display:flex;justify-content:space-between;gap:20px;font:400 11px GM,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8d8d95;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;margin-bottom:46px}
+.outils .otop span:first-child{color:#cfcfd4}
+.mq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mqt{display:flex;gap:14px;width:max-content;animation:mq 60s linear infinite}
+.mq:hover .mqt{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lgo{display:flex;align-items:center;gap:12px;padding:16px 22px;border:1px solid rgba(255,255,255,.12);border-radius:4px;background:rgba(255,255,255,.02);white-space:nowrap;transition:border-color .3s,background .3s}
+.lgo svg{width:22px;height:22px;fill:#cfcfd4;transition:fill .3s}
+.lgo b{font:500 15px G,sans-serif;color:#cfcfd4;letter-spacing:-.01em;transition:color .3s}
+.lgo:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.05)}
+.lgo:hover svg{fill:#fff}.lgo:hover b{color:#fff}
+@media(prefers-reduced-motion:reduce){.mqt{animation:none}}
+@media(max-width:900px){.outils{padding:70px 0 10px}.outils .otop{flex-direction:column;gap:6px}.lgo{padding:12px 16px}.lgo b{font-size:13.5px}.mqt{animation-duration:45s}}

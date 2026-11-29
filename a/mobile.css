@@ -103,3 +103,6 @@
 /* Ajout d'intégration : le sous-titre des hauts de page utilise la classe .sb, qui sert aussi à la barre d'état des maquettes (hauteur fixe de 40 px).
    Sans cette correction, un sous-titre sur plusieurs lignes déborde sur le titre. */
 .ph1 .sb{height:auto;display:block}
+
+/* Ajout d'intégration : le cadre de l'animation Insight (.vtall) n'a plus de largeur propre une fois en une colonne */
+@media(max-width:900px){.vtall{width:100%;max-width:340px}}
