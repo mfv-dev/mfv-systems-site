@@ -233,3 +233,8 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 .bhcap{font:400 11px GM,ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#6e6e76}
 .bonhomme.bh404{position:absolute;right:max(7%,calc(50% - 560px));top:50%;transform:translateY(-50%);width:min(280px,36vw);margin:0}
 @media(max-width:900px){.bonhomme.bh404{position:relative;right:auto;top:auto;transform:none;margin:30px auto 0}}
+
+/* Preuve sociale sous le bouton du hero */
+.proof{display:inline-flex;align-items:center;gap:10px;margin:22px auto 0;padding:9px 18px;border-radius:99px;font:500 14px G,system-ui,sans-serif;color:#18181c;background:linear-gradient(120deg,rgba(244,184,197,.45),rgba(247,211,107,.4),rgba(158,195,242,.45));border:1px solid rgba(255,255,255,.85);box-shadow:0 6px 20px rgba(80,50,120,.08)}
+.proof i{width:8px;height:8px;border-radius:50%;background:#C83602;flex:none}
+@media(max-width:600px){.proof{font-size:13px;padding:8px 14px;text-align:left}}
