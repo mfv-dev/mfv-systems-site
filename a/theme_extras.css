@@ -99,3 +99,19 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 .vclic.playing .vplay:before,.vclic.playing .vplay:after{content:"";width:5px;height:24px;background:#fff;border-radius:2px;grid-area:1/1}
 .vclic.playing .vplay:before{margin-right:14px}.vclic.playing .vplay:after{margin-left:14px}
 @media(max-width:900px){.vclic .vplay{width:64px;height:64px;margin:-32px 0 0 -32px}.vclic .vplay svg{width:24px;height:24px}}
+/* Tableau de bord en verre blanc */
+.dsh{background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.34))!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 40px 90px rgba(60,40,80,.18),inset 0 1px 0 rgba(255,255,255,.9)!important;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);color:#2a2a30!important}
+.dsd{background:rgba(255,255,255,.35)!important;border-right:1px solid rgba(255,255,255,.7)!important}
+.dsd img{filter:invert(1) hue-rotate(180deg);opacity:1!important}
+.dsd p{color:#6e6e76!important}
+.dsd p.on{background:rgba(255,255,255,.75)!important;color:#18181c!important;box-shadow:0 2px 10px rgba(60,40,80,.06)}
+.dtp h4{color:#18181c!important}
+.dtp span{color:#6e6e76!important;border-color:rgba(24,24,28,.15)!important;background:rgba(255,255,255,.5)}
+.dk div,.dch,.dnt{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 6px 18px rgba(60,40,80,.06),inset 0 1px 0 rgba(255,255,255,.9)}
+.dk small,.dch small,.dnt small{color:#6e6e76!important}
+.dk b{color:#18181c!important}
+.dk em{color:#55555c!important}
+.dbr i{background:rgba(24,24,28,.16)!important}
+.dbr i.ac{background:#C83602!important}
+.dnt p{background:rgba(255,255,255,.7)!important;color:#3a3a40!important}
+.dnt p.ai{border:1px solid rgba(24,24,28,.25)!important;color:#18181c!important;background:#fff!important}
