@@ -44,7 +44,8 @@ module.exports = async (req, res) => {
     // Invitation Google (avec lien visio) envoyée seulement si le visiteur a laissé un e-mail (page /demo). L'équipe reçoit toujours une notification.
     const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, LEAD_TO } = process.env;
     const RK = process.env.RESEND_API_KEY;
-    if (!RK && SMTP_HOST && SMTP_USER && SMTP_PASS) {
+    const viaSmtp = async () => {
+      if (!(SMTP_HOST && SMTP_USER && SMTP_PASS)) return;
       try {
         const port = Number(SMTP_PORT || 465);
         const tr = nodemailer.createTransport({ host: SMTP_HOST, port, secure: port === 465, auth: { user: SMTP_USER, pass: SMTP_PASS } });
@@ -54,20 +55,22 @@ module.exports = async (req, res) => {
           text: ['Un rendez-vous vient d\'être réservé sur le site.', '', 'Quand : ' + when + ' (heure de Paris)', 'Nom : ' + name, 'Établissement : ' + (hotel || '-'), 'Téléphone : ' + phone, email ? 'E-mail : ' + email : '', meet ? 'Visio : ' + meet : ''].join('\n'),
         });
       } catch (e) { console.error('Notification impossible', e && e.code); }
-    }
+    };
     // Avec Resend (si la clé RESEND_API_KEY est posée) : notification à l'équipe + confirmation au visiteur ; sinon le SMTP ci-dessus reste utilisé.
     if (RK) {
       const FROM = process.env.RESEND_FROM || 'MFV Systems <contact@mfv-systems.fr>';
       const send = (to, subject, text) => fetch('https://api.resend.com/emails', {
         method: 'POST', headers: { Authorization: 'Bearer ' + RK, 'Content-Type': 'application/json' },
         body: JSON.stringify({ from: FROM, to: [to], subject, text, reply_to: 'contact@mfv-systems.fr' }),
-      }).then((r) => { if (!r.ok) console.error('Resend', r.status); }).catch((e) => console.error('Resend', e && e.message));
+      }).then((r) => { if (!r.ok) console.error('Resend', r.status); return r.ok; }).catch((e) => { console.error('Resend', e && e.message); return false; });
       const team = process.env.LEAD_TO || 'contact@mfv-systems.fr';
-      await send(team, 'Nouveau rendez-vous : ' + name + ' · ' + when,
+      const teamOk = await send(team, 'Nouveau rendez-vous : ' + name + ' · ' + when,
         ['Un rendez-vous vient d\'être réservé sur le site.', '', 'Quand : ' + when + ' (heure de Paris)', 'Nom : ' + name, 'Établissement : ' + (hotel || '-'), 'Téléphone : ' + phone, email ? 'E-mail : ' + email : '', meet ? 'Visio : ' + meet : ''].filter((l) => l !== '').join('\n'));
       if (email) await send(email, 'Votre rendez-vous avec MFV Systems : ' + when,
         ['Bonjour ' + name + ',', '', 'Votre rendez-vous est confirmé : ' + when + ' (heure de Paris), 30 minutes.', meet ? 'Lien visio : ' + meet : 'Nous vous appelons au ' + phone + '.', '', 'Pour modifier ou annuler, répondez simplement à cet e-mail.', '', 'L\'équipe MFV Systems'].join('\n'));
+      if (!teamOk) await viaSmtp();
     }
+    if (!RK) await viaSmtp();
     return res.status(200).json({ ok: true, when });
   } catch (e) {
     console.error('Réservation impossible', e && e.message);
