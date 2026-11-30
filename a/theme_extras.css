@@ -75,3 +75,21 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
    La section commence 150 px au-dessus de son panneau : le dégradé démarre à partir du panneau lui-même. */
 .better{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 150px,#000 calc(150px + 95vh),#000 calc(100% - 95vh),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,transparent 150px,#000 calc(150px + 95vh),#000 calc(100% - 95vh),transparent 100%)}
 @media(max-width:900px){.better{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 150px,#000 calc(150px + 60vh),#000 calc(100% - 60vh),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,transparent 150px,#000 calc(150px + 60vh),#000 calc(100% - 60vh),transparent 100%)}}
+
+/* Teintes plus claires (demande de Yassmine) : panneaux violets moins sombres, bande des outils en clair */
+.lp.dk2{background:linear-gradient(135deg,#6a4fd6,#3b2896)!important;border-color:#8a73e6!important}
+.lp.dk2 .lpd,.lp.dk2 .ms p,.lp.dk2 .fl li span,.lp.dk2 .roles span{color:#e4defa!important}
+.lp.dk2 .ms,.lp.dk2 .fl li,.lp.dk2 .roles div{border-color:rgba(255,255,255,.22)!important}
+.lp.dk2 .lpg{background:repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 1px,transparent 1px 96px),repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 96px)!important}
+.lp:not(.dk2) .lpd{color:#55555b}
+.outils{background:transparent!important}
+.outils .otop{border-color:rgba(0,0,0,.14)!important}.outils .otop span{color:#55555b!important}.outils .otop span:first-child{color:#1d1d20!important}
+.outils .lgo{background:rgba(255,255,255,.75)!important;border-color:rgba(0,0,0,.12)!important}
+.outils .lgo svg{fill:#333!important}.outils .lgo b{color:#333!important}
+.outils .lgo:hover{background:#fff!important;border-color:rgba(0,0,0,.35)!important}
+.outils .lgo:hover svg{fill:#000!important}.outils .lgo:hover b{color:#000!important}
+.lp.dk2 .mbig span,.lp.dk2 .mor span{color:#e4defa!important}
+.lp.dk2 .ms .mh em{color:#fff!important;border-color:rgba(255,255,255,.5)!important}
+.lp.dk2 .ms:first-of-type .mh em{color:#ffd2b8!important;border-color:rgba(255,210,184,.7)!important}
+.lp.dk2 .lpk,.lp.dk2 .lpb{border-color:#fff!important}
+.lp.dk2 .lps{background:#ffb27a!important}
