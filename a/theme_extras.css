@@ -89,7 +89,13 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 .lp.dk2 .mbig span{color:#cfc8ea!important}
 
 /* Vidéo au clic : bouton lecture sur l'image, masqué pendant la lecture (réapparaît au survol) */
-.vclic{position:relative;cursor:pointer}
+.vclic{position:relative;cursor:pointer;background:#f4f3f0}
+.vclic .vend{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;border-radius:inherit}
+.vclic .vend[hidden]{display:none}
+.vclic .vplay{z-index:2}
+.vclic.ended .vplay{opacity:1!important;pointer-events:auto!important}
+.vclic.ended .vplay svg{display:block!important}
+.vclic.ended .vplay:before,.vclic.ended .vplay:after{content:none!important}
 .vclic .vplay{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(20,20,24,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .3s,transform .3s,background .3s}
 .vclic .vplay svg{width:30px;height:30px;fill:#fff;margin-left:4px}
 .vclic .vplay:hover{background:rgba(20,20,24,.7);transform:scale(1.06)}
