@@ -125,3 +125,19 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 /* Cadre du film d'accueil : l'ombre ne doit plus être coupée net en bas (trait visible) */
 .hero.blk{padding-bottom:110px}
 .hv{box-shadow:0 24px 60px -12px rgba(40,30,70,.28)!important;border-color:rgba(255,255,255,.5)!important}
+
+/* Animation MFV Insight en blanc (verre clair) */
+.isim{background:linear-gradient(160deg,#ffffff,#f6f4f9)!important;color:#18181c!important}
+.isim .brand{color:#18181c}
+.isim .card{background:#fff!important;border:1px solid rgba(24,24,28,.1)!important;box-shadow:0 6px 18px rgba(60,40,80,.06)}
+.isim .lab,.isim .r small,.isim .st small,.isim .note{color:#6e6e76!important}
+.isim .q{border-color:rgba(24,24,28,.16)!important;color:#18181c}
+.isim .q .t:after{background:#18181c!important}
+.isim .pos{background:#18181c!important;color:#fff!important}
+.isim .r span{color:#3a3a40!important}
+.isim .r.me span{color:#18181c!important;font-weight:500}
+.isim .r.me.hi{background:rgba(123,63,228,.1)!important}
+.isim .st{background:#f4f3f0!important}
+.isim .st b,.isim .st b.v{color:#18181c!important}
+.isim .ln{stroke:#18181c!important}
+.isim stop{stop-color:#7B3FE4!important}
