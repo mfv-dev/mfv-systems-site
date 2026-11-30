@@ -212,3 +212,4 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 @keyframes mbbl2{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @keyframes mblk2{0%,100%{transform:translate(0,0)}30%{transform:translate(8px,-2px)}65%{transform:translate(-8px,2px)}}
 @media(prefers-reduced-motion:reduce){.lp .mor .mbf,.lp .mor .mbf *{animation:none!important}}
+.lp .mor .mbf .mfc{display:none}
