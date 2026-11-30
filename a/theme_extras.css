@@ -156,3 +156,9 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 
 /* Fond fixe : plus haut que l écran pour que le décalage au défilement ne laisse pas de bord en bas de page */
 #bgv{inset:0 0 -10% 0!important}
+
+/* Carte blanche (pages Services) : titres d'étapes lisibles (étaient blanc sur blanc) */
+.lp:not(.dk2) .ms .mh span{color:#1d1d20!important}
+.lp:not(.dk2) .ms p{color:#55555b!important}
+.lp:not(.dk2) .ms{border-color:rgba(0,0,0,.12)!important}
+.lp:not(.dk2) .ms .mh em{color:#55555b!important;border:1px solid rgba(0,0,0,.2)!important}
