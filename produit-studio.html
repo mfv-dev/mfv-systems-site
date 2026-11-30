@@ -474,6 +474,16 @@ body{background:#1c1c1f}
 .vtall video{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:900px){.vin{grid-template-columns:1fr}.vtall{max-width:340px}}
 @media(max-width:900px){.pfg{grid-template-columns:1fr}.pbig{width:100%}}
+
+/* références : logos en petit */
+.refx{padding:56px 0 30px;position:relative}
+.refx .otop{display:flex;justify-content:space-between;gap:20px;font:400 11px GM,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8d8d95;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;margin-bottom:34px}
+.refx .otop span:first-child{color:#cfcfd4}
+.refx ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:26px 40px;padding:0}
+.refx li{display:flex;align-items:center;justify-content:center;height:30px}
+.refx img{display:block;height:auto;max-height:30px;opacity:.82;transition:opacity .3s}
+.refx li:hover img{opacity:1}
+@media(max-width:900px){.refx{padding:40px 0 10px}.refx .otop{flex-direction:column;gap:6px}.refx ul{gap:20px 30px}.refx img{zoom:.78}}
 </style><link rel="stylesheet" href="/a/mobile.css?v=3">
 </head><body><div id="bgv" style="position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 70% at 50% -10%,#3a3a3f 0%,#26262a 45%,#1c1c1f 100%)"></div><div style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background:url(/a/grain.png);mix-blend-mode:overlay"></div>
 
@@ -531,6 +541,20 @@ body{background:#1c1c1f}
  </div>
 </div></section>
 
+<section class="refx"><div class="w">
+ <div class="otop"><span>&lt; Quelques références &gt;</span><span>Projets menés avec l’agence MEYER</span></div>
+ <ul aria-label="Quelques références">
+  <li><img src="/a/refs/bvlgari.png" alt="Bvlgari" loading="lazy" style="width:120px"></li>
+  <li><img src="/a/refs/dior.png" alt="Dior" loading="lazy" style="width:84px"></li>
+  <li><img src="/a/refs/cifonelli.png" alt="Cifonelli" loading="lazy" style="width:64px"></li>
+  <li><img src="/a/refs/rolexpm.png" alt="Rolex Paris Masters" loading="lazy" style="width:54px"></li>
+  <li><img src="/a/refs/porsche.png" alt="Porsche" loading="lazy" style="width:118px"></li>
+  <li><img src="/a/refs/mclaren.png" alt="McLaren" loading="lazy" style="width:100px"></li>
+  <li><img src="/a/refs/jacquemus.png" alt="Jacquemus" loading="lazy" style="width:92px"></li>
+  <li><img src="/a/refs/vivacy.png" alt="Vivacy" loading="lazy" style="width:80px"></li>
+  <li><img src="/a/refs/orano.png" alt="Orano" loading="lazy" style="width:76px"></li>
+ </ul>
+</div></section>
 <section class="blk"><div class="dc">
  <i class="v dash" style="left:7%"></i><i class="v dash" style="right:7%"></i>
  <span class="plus" style="left:calc(7% - 6px);top:120px"></span><span class="plus" style="right:calc(7% - 6px);top:120px"></span>
