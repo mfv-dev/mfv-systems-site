@@ -592,6 +592,13 @@ form.addEventListener('submit',function(e){e.preventDefault();
   else if(r.status===429){st.className='fst err';st.textContent='Trop de tentatives, réessayez dans quelques minutes.'}
   else throw 0}).catch(function(){st.className='fst err';st.textContent='L’envoi a échoué. Écrivez-nous directement à '+MAIL+'.'}).finally(function(){btn.disabled=false;btn.textContent='Envoyer'})})})();
 </script>
+<script>
+/* Reprend les réponses du questionnaire d'accueil (stockées sur l'appareil du visiteur) pour pré-remplir le formulaire. Tout reste modifiable. */
+(function(){try{var p=JSON.parse(localStorage.getItem('mfv-profil')||'null');if(!p||!p.besoin)return;var f=document.getElementById('lead');if(!f)return;
+var M={'Un site web':'Création ou refonte de site web','Un logiciel sur mesure':'Logiciel ou application sur mesure','Une application':'Logiciel ou application sur mesure','Un agent IA':'Autre','Être mieux trouvé sur Google':'Référencement et visibilité sur Google','Du contenu IA':'Photo, vidéo ou contenus'};
+var o=M[p.besoin];if(o&&!f.situation.value)f.situation.value=o;
+if(!f.message.value.trim()){var l=['Besoin : '+p.besoin];if(p.secteur)l.push('Secteur : '+p.secteur);if(p.situation)l.push('Situation : '+p.situation);if(p.delai)l.push('Délai : '+p.delai);f.message.value=l.join('\n')+'\n\n'}}catch(e){}})();
+</script>
 <script src="/a/nav-touch.js?v=3" defer></script><script src="/a/counters.js?v=3" defer></script><script src="/a/agent-hud.js?v=3" defer></script><script>
 (()=>{const nav=document.querySelector('nav'),m=document.getElementById('mnav'),b=document.querySelector('.burger');if(!nav||!m||!b)return;
 const esc=s=>s.replace(/</g,'&lt;');let h='<div class="mg top">';
