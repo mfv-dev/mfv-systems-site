@@ -63,7 +63,6 @@ details.xqa{border-color:rgba(0,0,0,.14)!important}details.xqa summary{color:var
 .refx img{filter:invert(1);opacity:.7!important}.refx li:hover img{opacity:1!important}
 
 /* agent IA : le bouton rond reste lisible sur fond clair, le panneau garde son style sombre */
-#mfvLaunch svg{background:#17171a;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #mfvLaunch .tip{color:#fff;background:#17171a;padding:6px 10px;border-radius:2px}
 
 /* bandeau de cookies en clair */

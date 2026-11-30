@@ -9,13 +9,19 @@
   var css = '' +
     '#mfvLaunch,#mfvAgent{--or:#C83602;--ln:rgba(255,255,255,.14);font-family:G,system-ui,sans-serif;-webkit-font-smoothing:antialiased}' +
     '#mfvLaunch *,#mfvAgent *{box-sizing:border-box;margin:0}' +
-    '#mfvLaunch{position:fixed;right:32px;bottom:32px;width:76px;height:76px;border:0;padding:0;background:none;cursor:pointer;z-index:40;transition:opacity .25s,transform .25s}' +
+    '#mfvLaunch{position:fixed;right:28px;bottom:28px;width:72px;height:72px;border:0;padding:0;background:none;cursor:pointer;z-index:9999;transition:opacity .25s,transform .25s;-webkit-tap-highlight-color:transparent}' +
     '#mfvLaunch.hide{opacity:0;pointer-events:none;transform:scale(.85)}' +
-    '#mfvLaunch svg{width:100%;height:100%;overflow:visible}' +
-    '#mfvLaunch .spin{transform-origin:38px 38px;animation:mfvRot 12s linear infinite}' +
-    '#mfvLaunch .arc{transform-origin:38px 38px;animation:mfvRot 3.2s linear infinite}' +
-    '#mfvLaunch:hover .core{fill:#2a2a2e}' +
-    '#mfvLaunch .tip{position:absolute;right:88px;top:50%;transform:translateY(-50%);white-space:nowrap;font:400 10.5px GM,ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cfcfd4;opacity:0;transition:opacity .3s;pointer-events:none}' +
+    '#mfvLaunch .fl{position:absolute;inset:0;animation:mfvbfl 4s ease-in-out infinite}' +
+    '#mfvLaunch .bg{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.55),rgba(240,232,250,.45) 60%,rgba(255,255,255,.6));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(40,20,80,.25)}' +
+    '#mfvLaunch .f,#mfvLaunch .s{position:absolute;inset:0;width:100%;height:100%}' +
+    '#mfvLaunch .r{position:absolute;left:-29%;top:-29%;width:158%;height:158%;overflow:visible;fill:none;stroke-linecap:round}' +
+    '#mfvLaunch .r path{stroke:url(#mfvbrg);stroke-width:3.2}#mfvLaunch .r.b{opacity:.6}' +
+    '#mfvLaunch .sh{position:absolute;left:14%;right:14%;bottom:-16px;height:9px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);animation:mfvbsh 4s ease-in-out infinite}' +
+    '#mfvLaunch .face{transition:transform .35s cubic-bezier(.2,.8,.2,1)}' +
+    '#mfvLaunch .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:mfvbbl 4.6s infinite}' +
+    '#mfvLaunch:hover .fl{animation-duration:1.6s}' +
+    '@keyframes mfvbfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes mfvbsh{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.8);opacity:.6}}@keyframes mfvbbl{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}' +
+    '#mfvLaunch .tip{position:absolute;right:96px;top:50%;transform:translateY(-50%);white-space:nowrap;font:400 10.5px GM,ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cfcfd4;opacity:0;transition:opacity .3s;pointer-events:none}' +
     '#mfvLaunch:hover .tip,#mfvLaunch:focus-visible .tip{opacity:1}' +
     '@keyframes mfvRot{to{transform:rotate(360deg)}}' +
     '#mfvAgent{position:fixed;right:32px;bottom:32px;width:420px;height:620px;max-height:calc(100vh - 112px);z-index:39;pointer-events:none;color:#fff;text-align:left}' +
@@ -74,19 +80,17 @@
     '#mfvAgent .ft{position:relative;display:flex;justify-content:space-between;padding:0 18px 14px;font:400 8.5px GM,ui-monospace,monospace;letter-spacing:.13em;color:#5e5e65;text-transform:uppercase;flex:none}' +
     '@media(max-height:700px){#mfvAgent .hud{height:0;margin:0;overflow:hidden;visibility:hidden}#mfvAgent .sg{padding-bottom:8px}#mfvAgent .ms{padding:12px 18px}}' +
     '@media(max-width:900px),(pointer:coarse){#mfvAgent form input{font-size:16px;letter-spacing:.02em}}' +
-    '@media(max-width:600px){#mfvAgent{right:12px;left:12px;width:auto;bottom:16px;height:min(620px,calc(100vh - 96px))}#mfvLaunch{right:14px;bottom:14px;width:60px;height:60px}}' +
-    '@media(prefers-reduced-motion:reduce){#mfvLaunch .spin,#mfvLaunch .arc,#mfvAgent .hud .d1{animation:none}}';
+    '@media(max-width:600px){#mfvAgent{right:12px;left:12px;width:auto;bottom:16px;height:min(620px,calc(100vh - 96px))}#mfvLaunch{right:16px;bottom:16px;width:58px;height:58px}}' +
+    '@media(prefers-reduced-motion:reduce){#mfvLaunch *,#mfvAgent .hud .d1{animation:none!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var html = '' +
     '<button id="mfvLaunch" type="button" aria-label="Ouvrir l\'agent MFV" aria-expanded="false" aria-controls="mfvAgent">' +
     '<span class="tip">Parler à l\'agent</span>' +
-    '<svg viewBox="0 0 76 76" fill="none"><circle cx="38" cy="38" r="36" stroke="rgba(255,255,255,.18)"/>' +
-    '<circle class="spin" cx="38" cy="38" r="30" stroke="rgba(255,255,255,.55)" stroke-dasharray="22 6"/>' +
-    '<path class="arc" d="M14 38a24 24 0 0 1 24-24" stroke="#C83602" stroke-width="2"/>' +
-    '<circle class="core" cx="38" cy="38" r="19" fill="#1d1d20" stroke="rgba(255,255,255,.35)"/>' +
-    '<text x="38" y="42" text-anchor="middle" fill="#fff" font-family="GM,monospace" font-size="10" letter-spacing="1.5">IA</text>' +
-    '<path d="M38 0v5M38 71v5M0 38h5M71 38h5" stroke="rgba(255,255,255,.4)"/></svg></button>' +
+    '<span class="sh"></span><span class="fl"><svg class="r b" viewBox="-80 -80 160 160"><path d="M-62 0 A62 15 0 0 1 62 0" transform="rotate(-14)"/></svg><span class="bg"></span>' +
+    '<svg class="f" viewBox="-50 -50 100 100"><defs><radialGradient id="mfvbv" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#4a4562"/><stop offset=".5" stop-color="#1d1a29"/><stop offset="1" stop-color="#07060c"/></radialGradient><clipPath id="mfvbc"><circle r="47"/></clipPath><filter id="mfvbg" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="mfvbrg" x1="0" x2="1"><stop offset="0" stop-color="#F4B8C5"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#9EC3F2"/></linearGradient></defs>' +
+    '<g clip-path="url(#mfvbc)"><g class="face"><ellipse cy="2" rx="33" ry="24" fill="url(#mfvbv)"/><ellipse cx="-11" cy="-10" rx="13" ry="4" fill="#fff" opacity=".22"/><g class="eyes" filter="url(#mfvbg)"><ellipse cx="-11.5" cy="2" rx="4" ry="5.2" fill="#FFF1D9"/><ellipse cx="11.5" cy="2" rx="4" ry="5.2" fill="#FFF1D9"/></g></g></g></svg>' +
+    '<img class="s" src="/a/bulle_ia.png" alt=""><svg class="r f2" viewBox="-80 -80 160 160"><path d="M62 0 A62 15 0 0 1 -62 0" transform="rotate(-14)"/></svg></span></button>' +
     '<div id="mfvAgent" role="dialog" aria-label="Agent MFV" aria-hidden="true">' +
     '<span class="cr a"></span><span class="cr b"></span><span class="cr c"></span><span class="cr d"></span>' +
     '<div class="pn"><div class="grid"></div><div class="scan"></div>' +
@@ -106,6 +110,7 @@
     '</div></div>';
 
   function mount() {
+    document.addEventListener('pointermove', function (e) { var b = document.getElementById('mfvLaunch'), f = b && b.querySelector('.face'); if (!f) return; var r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 300); f.style.transform = 'translate(' + (dx / d * m * 13).toFixed(1) + 'px,' + (dy / d * m * 11).toFixed(1) + 'px)'; }, { passive: true });
     var wrap = document.createElement('div'); wrap.innerHTML = html;
     while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
     init();
