@@ -216,3 +216,9 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 
 .lp .mor .mim{display:block!important}
 .lp .mor .mtx{max-width:none}
+
+/* Bouton son des vidéos qui démarrent au scroll */
+.vclic .vsnd{position:absolute;right:18px;bottom:18px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(20,20,24,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,transform .2s}
+.vclic .vsnd:hover{background:rgba(20,20,24,.8);transform:scale(1.06)}
+.vclic .vsnd svg{width:22px;height:22px;fill:#fff}
+.vclic .vsnd .sx{display:none}.vclic.muted .vsnd .sw{display:none}.vclic.muted .vsnd .sx{display:block}
