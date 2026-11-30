@@ -118,11 +118,13 @@
     requestAnimationFrame(function () { d.classList.add('on'); });
   }
 
-  /* Attend que le visiteur ait répondu au bandeau de cookies, pour ne pas empiler deux fenêtres */
-  var tries = 0;
+  /* Attend que le visiteur ait répondu au bandeau de cookies (pour ne pas empiler deux fenêtres), puis s'affiche presque aussitôt */
+  var tries = 0, shown = false;
   function wait() {
-    if (document.querySelector('.ck') && tries++ < 240) return setTimeout(wait, 500);
-    setTimeout(build, 1200);
+    if (shown) return;
+    if (document.querySelector('.ck') && tries++ < 1200) return setTimeout(wait, 150);
+    shown = true; setTimeout(build, document.querySelector('.ck') ? 0 : 250);
   }
-  if (document.readyState === 'complete') setTimeout(wait, 800); else window.addEventListener('load', function () { setTimeout(wait, 800); });
+  /* sans bandeau de cookies : la fenêtre arrive après une demi-seconde, sans attendre la fin du chargement de la page (vidéos, images) */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(wait, 500); }); else setTimeout(wait, 500);
 })();
