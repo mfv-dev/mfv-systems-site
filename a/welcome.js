@@ -1,5 +1,5 @@
 /* Pop-up d'accueil : « D'abord, apprenons à vous connaître ». Une question, sans donnée personnelle :
-   le visiteur choisit son activité et le site l'envoie vers la page qui le concerne.
+   le visiteur choisit son besoin et le site l'envoie vers la page du service correspondant.
    Affiché une seule fois par visiteur (mémorisé sur son appareil), après le choix des cookies.
    Pour le revoir en démonstration : ajouter ?bienvenue=1 à l'adresse. */
 (function () {
@@ -7,12 +7,12 @@
   var KEY = 'mfv-bienvenue', force = /[?&]bienvenue=1/.test(location.search);
   try { if (!force && localStorage.getItem(KEY)) return; } catch (e) {}
   var CHOIX = [
-    ['Hôtel', 'Réservation directe, gestion', '/hotels'],
-    ['Agence immobilière', 'Prospection, mandats', '/immobilier'],
-    ['Restaurant', 'Réservation, fichier clients', '/restauration'],
-    ['Boutique', 'Vente en ligne, Google', '/boutiques'],
-    ['Entreprise', 'Sites, CRM, logiciels', '/entreprises'],
-    ['Startup', 'Lancer vite', '/startups']
+    ['Un site web', 'Vitrines, e-commerce, refontes', '/service-sites-web'],
+    ['Un logiciel sur mesure', 'SaaS, CRM, outils métier', '/service-logiciels'],
+    ['Une application', 'Toutes plateformes', '/service-applications'],
+    ['Un agent IA', 'Automatiser vos tâches', '/service-agents-ia'],
+    ['Être mieux trouvé sur Google', 'SEO et visibilité IA', '/service-referencement'],
+    ['Du contenu IA', 'Images et vidéos', '/service-contenu-ia']
   ];
   var css = '' +
     '#mfvBienvenue{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,10,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;font-family:G,system-ui,sans-serif;color:#1f1f22}' +
@@ -46,7 +46,7 @@
     d.innerHTML = '<div class="bx"><span class="cr a"></span><span class="cr b"></span><span class="cr c"></span><span class="cr d"></span>' +
       '<button type="button" class="x" aria-label="Fermer">&times;</button>' +
       '<span class="k">&lt; Bienvenue &gt;</span><h2 id="mfvBvT">D’abord, apprenons à vous connaître.</h2>' +
-      '<p>Vous êtes… ? Dites-nous votre activité, nous vous montrons directement ce qui vous concerne.</p>' +
+      '<p>De quoi avez-vous besoin ? Dites-nous ce que vous cherchez, nous vous montrons directement la bonne page.</p>' +
       '<div class="gr">' + g + '</div>' +
       '<div class="ft"><button type="button" class="later">Je regarde d’abord</button></div></div>';
     document.body.appendChild(d);
