@@ -362,7 +362,7 @@ body{background:#1c1c1f}
 <link rel="stylesheet" href="/a/mobile.css?v=3">
 <link rel="stylesheet" href="/a/theme_clair.css?v=1">
 <link rel="stylesheet" href="/a/theme_blocs.css?v=1">
-<link rel="stylesheet" href="/a/theme_extras.css?v=10">
+<link rel="stylesheet" href="/a/theme_extras.css?v=11">
 </head><body><div id="bgv" style="position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 70% at 50% -10%,#3a3a3f 0%,#26262a 45%,#1c1c1f 100%)"></div><div style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background:url(/a/grain.png);mix-blend-mode:overlay"></div>
 
 <nav><div class="w">
@@ -385,7 +385,7 @@ body{background:#1c1c1f}
  <div class="cta"><a class="btn" href="/contact">Démarrer un projet</a></div>
  <p class="note">Première maquette offerte, sans engagement</p>
 </div>
-<div class="w" style="max-width:1344px"><div class="hv rv"><video src="/hero_mfv.mp4" poster="/hero_mfv.jpg" autoplay muted loop playsinline preload="auto"></video></div></div>
+<div class="w" style="max-width:1344px"><div class="hv rv"><video src="/hero_mfv.mp4" poster="/hero_mfv.jpg" data-clic muted loop playsinline preload="metadata"></video></div></div>
 </header>
 
 <!-- MEILLEURE FACON -->
@@ -540,7 +540,7 @@ gsap.fromTo('#dw .an',{opacity:0},{opacity:1,stagger:.15,ease:'none',scrollTrigg
 addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 </script>
-<script src="/a/nav-touch.js?v=3" defer></script><script src="/a/counters.js?v=3" defer></script><script src="/a/welcome.js?v=3" defer></script><script src="/a/agent-hud.js?v=3" defer></script><script>
+<script src="/a/nav-touch.js?v=3" defer></script><script src="/a/counters.js?v=3" defer></script><script src="/a/video-play.js?v=1" defer></script><script src="/a/welcome.js?v=3" defer></script><script src="/a/agent-hud.js?v=3" defer></script><script>
 (()=>{const nav=document.querySelector('nav'),m=document.getElementById('mnav'),b=document.querySelector('.burger');if(!nav||!m||!b)return;
 const esc=s=>s.replace(/</g,'&lt;');let h='<div class="mg top">';
 nav.querySelectorAll('ul>li:not(.dd)>a').forEach(a=>{h+='<a href="'+(a.getAttribute('href')||'#')+'">'+esc(a.textContent.trim())+'</a>'});h+='</div>';
