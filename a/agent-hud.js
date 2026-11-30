@@ -25,7 +25,7 @@
     '#mfvLaunch:hover .tip,#mfvLaunch:focus-visible .tip{opacity:1}' +
     '@keyframes mfvRot{to{transform:rotate(360deg)}}' +
     '/* Panneau */' +
-    '#mfvAgent{position:fixed;right:28px;bottom:118px;width:400px;height:min(620px,calc(100vh - 150px));z-index:9998;border-radius:28px;background:linear-gradient(160deg,rgba(34,32,42,.94),rgba(20,19,26,.95));box-shadow:0 30px 80px rgba(20,10,30,.35);color:#ececf0;display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px) scale(.96);transform-origin:100% 100%;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}' +
+    '#mfvAgent{position:fixed;right:28px;bottom:28px;width:400px;height:min(620px,calc(100vh - 56px));z-index:9998;border-radius:28px;background:linear-gradient(160deg,rgba(34,32,42,.94),rgba(20,19,26,.95));box-shadow:0 30px 80px rgba(20,10,30,.35);color:#ececf0;display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px) scale(.96);transform-origin:100% 100%;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}' +
     '#mfvAgent.on{opacity:1;transform:none;pointer-events:auto}' +
     '#mfvAgent:before{content:"";position:absolute;inset:0;border-radius:28px;padding:1px;background:linear-gradient(120deg,#F4B8C5,#F7D36B,#9EC3F2,#C6B4F2,#F4B8C5);background-size:200% 200%;animation:xirs 8s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.95;pointer-events:none}' +
     '@keyframes xirs{to{background-position:200% 0}}' +
@@ -71,13 +71,13 @@
     '#mfvAgent .hb .mb-r{transition:transform .4s}' +
     '#mfvAgent.think .hb .mb-r{animation:xmbsp 1s linear infinite}' +
     '@keyframes xmbsp{to{transform:rotate(360deg)}}' +
-    '@media (max-width:700px){#mfvAgent{right:10px;left:10px;width:auto;bottom:90px;height:calc(100vh - 110px)}}' +
+    '@media (max-width:700px){#mfvAgent{right:10px;left:10px;width:auto;bottom:12px;height:calc(100vh - 24px)}}' +
     '@media (prefers-reduced-motion:reduce){#mfvAgent *,#mfvAgent{animation:none!important;transition:none!important}}' +
     '#mfvAgent #mfvSug a,#mfvAgent .m.cta a{font:400 13px G,sans-serif;color:#dcdce2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:8px 13px;text-decoration:none;display:inline-block}' +
     '#mfvAgent #mfvSug a:hover,#mfvAgent .m.cta a:hover{background:rgba(255,255,255,.12)}' +
     '#mfvAgent .m.cta{background:none;border:0;padding:0}' +
     '#mfvAgent #mfvForm button:disabled{opacity:.5;cursor:default}' +
-    '#mfvLaunch.open .face{transform:translate(-10px,-9px)!important}' +
+    '' +
     '@media(hover:none){#mfvIn{font-size:16px}}';
 
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -167,14 +167,14 @@
     }
 
     function open() {
-      box.classList.add('on'); box.setAttribute('aria-hidden', 'false'); launch.setAttribute('aria-expanded', 'true'); launch.classList.add('open');
+      box.classList.add('on'); box.setAttribute('aria-hidden', 'false'); launch.setAttribute('aria-expanded', 'true'); launch.classList.add('hide');
       if (!started) {
         started = true;
         setTimeout(function () { think(true); setTimeout(function () { think(false); add(GREETING, 'a', function () { if (!history.length) suggestions(true); }); }, 900); }, 500);
       }
       setTimeout(function () { inp.focus({ preventScroll: true }); }, 600);
     }
-    function close() { box.classList.remove('on'); box.setAttribute('aria-hidden', 'true'); launch.setAttribute('aria-expanded', 'false'); launch.classList.remove('open'); }
+    function close() { box.classList.remove('on'); box.setAttribute('aria-hidden', 'true'); launch.setAttribute('aria-expanded', 'false'); launch.classList.remove('hide'); }
     launch.addEventListener('click', function () { box.classList.contains('on') ? close() : open(); });
     document.getElementById('mfvClose').addEventListener('click', close);
     inp.addEventListener('input', function () { box.classList.add('typing'); clearTimeout(inp._t); inp._t = setTimeout(function () { box.classList.remove('typing'); }, 900); });

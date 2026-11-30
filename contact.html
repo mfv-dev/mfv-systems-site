@@ -602,7 +602,7 @@ var M={'Un site web':'Création ou refonte de site web','Un logiciel sur mesure'
 var o=M[p.besoin];if(o&&!f.situation.value)f.situation.value=o;
 if(!f.message.value.trim()){var l=['Besoin : '+p.besoin];if(p.secteur)l.push('Secteur : '+p.secteur);if(p.situation)l.push('Situation : '+p.situation);if(p.delai)l.push('Délai : '+p.delai);f.message.value=l.join('\n')+'\n\n'}}catch(e){}})();
 </script>
-<script src="/a/nav-touch.js?v=3" defer></script><script src="/a/counters.js?v=3" defer></script><script src="/a/agent-hud.js?v=7" defer></script><script>
+<script src="/a/nav-touch.js?v=3" defer></script><script src="/a/counters.js?v=3" defer></script><script src="/a/agent-hud.js?v=8" defer></script><script>
 (()=>{const nav=document.querySelector('nav'),m=document.getElementById('mnav'),b=document.querySelector('.burger');if(!nav||!m||!b)return;
 const esc=s=>s.replace(/</g,'&lt;');let h='<div class="mg top">';
 nav.querySelectorAll('ul>li:not(.dd)>a').forEach(a=>{h+='<a href="'+(a.getAttribute('href')||'#')+'">'+esc(a.textContent.trim())+'</a>'});h+='</div>';
