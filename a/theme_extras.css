@@ -70,3 +70,8 @@ details.xqa{border-color:rgba(0,0,0,.14)!important}details.xqa summary{color:var
 html body .ck{background:#fff!important;color:var(--tx)!important;border-color:rgba(0,0,0,.14)!important;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)!important}
 html body .ck b{color:var(--tx)!important}html body .ck p{color:var(--tx2)!important}html body .ck p a{color:var(--tx)!important}
 html body .ck button{background:transparent!important;color:var(--tx)!important;border:1px solid rgba(0,0,0,.4)!important}html body .ck button:hover{background:var(--tx)!important;color:#fff!important}
+
+/* « Il existe une meilleure façon » : le bloc orange apparaît et disparaît en fondu, sans bord net.
+   La section commence 150 px au-dessus de son panneau : le dégradé démarre à partir du panneau lui-même. */
+.better{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 150px,#000 calc(150px + 95vh),#000 calc(100% - 95vh),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,transparent 150px,#000 calc(150px + 95vh),#000 calc(100% - 95vh),transparent 100%)}
+@media(max-width:900px){.better{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 150px,#000 calc(150px + 60vh),#000 calc(100% - 60vh),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,transparent 150px,#000 calc(150px + 60vh),#000 calc(100% - 60vh),transparent 100%)}}
