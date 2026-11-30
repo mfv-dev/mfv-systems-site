@@ -28,14 +28,14 @@ a.gcd:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.04)}
 .wsec .xull li{color:#3a3a40}
 .xpk{margin:10px 0}.xpk a{color:#fff;text-decoration:underline;text-underline-offset:4px}.wsec .xpk a{color:#1f1f22}
 .xfq{max-width:880px;margin-top:20px}
-details.qa{border-bottom:1px solid rgba(255,255,255,.14)}
-details.qa:first-child{border-top:1px solid rgba(255,255,255,.14)}
-details.qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;font-size:19px;font-weight:500;letter-spacing:-.015em;color:#fff}
-details.qa summary::-webkit-details-marker{display:none}
-details.qa summary::after{content:"+";font:400 22px GM,ui-monospace,monospace;color:#a8a8b0;flex:none}
-details.qa[open] summary::after{content:"\2212"}
-details.qa .xan{padding:0 0 24px;max-width:760px}.details.qa .xan p,details.qa .xan p{color:#b4b4bb;font-size:16.5px;line-height:1.7;margin-bottom:12px}
-.wsec details.qa{border-color:rgba(0,0,0,.18)}.wsec details.qa summary{color:#1f1f22}.wsec details.qa .xan p{color:#55555c}
+details.xqa{border-bottom:1px solid rgba(255,255,255,.14)}
+details.xqa:first-child{border-top:1px solid rgba(255,255,255,.14)}
+details.xqa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;font-size:19px;font-weight:500;letter-spacing:-.015em;color:#fff}
+details.xqa summary::-webkit-details-marker{display:none}
+details.xqa summary::after{content:"+";font:400 22px GM,ui-monospace,monospace;color:#a8a8b0;flex:none}
+details.xqa[open] summary::after{content:"\2212"}
+details.xqa .xan{padding:0 0 24px;max-width:760px}details.xqa .xan p{color:#b4b4bb;font-size:16.5px;line-height:1.7;margin-bottom:12px}
+.wsec details.xqa{border-color:rgba(0,0,0,.18)}.wsec details.xqa summary{color:#1f1f22}.wsec details.xqa .xan p{color:#55555c}
 .xcts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .xby{font:400 12px GM,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#a8a8b0;margin-top:22px}
 .xby a{color:#fff;text-decoration:underline;text-underline-offset:3px}

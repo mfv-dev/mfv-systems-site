@@ -1,0 +1,72 @@
+/* Adaptation des pages ajoutées depuis l'ancien site au thème clair (couleurs uniquement : ni textes, ni liens, ni structure) */
+:root{--tx:#1d1d20;--tx2:#55555b;--tx3:#77777e;--ln-c:rgba(0,0,0,.12);--card-c:rgba(255,255,255,.6)}
+
+/* sections de texte (FAQ, landings, articles, CGV) */
+.pgx h2,.xprs h2,.xprs h3{color:var(--tx)!important}
+.xprs .xpl,.pgx p,.pgx li{color:var(--tx2)!important}
+.xprs .xpl{color:var(--tx2)!important}
+.pgx .k{color:#333!important}
+.xull li{color:var(--tx2)!important}
+.xpk a{color:var(--tx)!important}.wsec .xpk a{color:var(--tx)!important}
+.xby{color:var(--tx3)!important}.xby a{color:var(--tx)!important}
+.xtoc{border-color:var(--ln-c)!important;background:var(--card-c)}.xtoc a{color:var(--tx2)!important}.xtoc a:hover{color:var(--tx)!important}
+.xgc{border-color:var(--ln-c)!important;background:var(--card-c)!important}
+a.xgc:hover{border-color:rgba(0,0,0,.45)!important;background:#fff!important}
+.xgc .xlb{color:var(--tx3)!important}.xgc h3{color:var(--tx)!important}.xgc p{color:var(--tx2)!important}
+.xstp{border-top-color:rgba(0,0,0,.3)!important}.xstp .xsn{color:var(--tx3)!important}.xstp h3{color:var(--tx)!important}.xstp p{color:var(--tx2)!important}
+details.xqa{border-color:rgba(0,0,0,.14)!important}details.xqa summary{color:var(--tx)!important}details.xqa summary::after{color:var(--tx3)!important}details.xqa .xan p{color:var(--tx2)!important}
+.wsec details.xqa{border-color:rgba(0,0,0,.14)!important}
+.xdoc,.xdoc h2,.xdoc h3,.xdoc strong{color:var(--tx)!important}.xdoc p,.xdoc li{color:var(--tx2)!important}.xdoc a{color:var(--tx)!important}.xdoc .xupd{color:var(--tx3)!important}
+.fnl .xml a{color:var(--tx2)!important}
+/* textes légaux (mentions, confidentialité) */
+.doc,.doc h2,.doc strong{color:var(--tx)!important}.doc p,.doc li{color:var(--tx2)!important}.doc a{color:var(--tx)!important}.doc .upd{color:var(--tx3)!important}
+
+/* page Équipe */
+.eqc{border-color:var(--ln-c)!important;background:var(--card-c)!important}
+.eqc .rl{color:var(--tx3)!important}.eqc h3{color:var(--tx)!important}.eqc p{color:var(--tx2)!important}
+.eqc .c2c{border-color:rgba(0,0,0,.5)!important}
+.pres{border-color:var(--ln-c)!important;background:var(--card-c)!important}.pres p{color:var(--tx2)!important}.pres b{color:var(--tx)!important}
+.tg3 .gcd{background:var(--card-c)!important}
+
+/* page Contact */
+.cf label{color:var(--tx3)!important}.cf .rq{color:#C83602!important}
+.cf input,.cf select,.cf textarea{background:#fff!important;border-color:rgba(0,0,0,.16)!important;color:var(--tx)!important}
+.cf input::placeholder,.cf textarea::placeholder{color:#9a9aa0}
+.cf select{background-repeat:no-repeat!important;background-position:right 16px center!important;background-size:12px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5l3 3 3-3' stroke='%23555' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")!important}
+.cf select option,.cf select optgroup{background:#fff!important;color:var(--tx)!important}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--tx)!important;background:#fff!important}
+.cf .fst.ok{color:var(--tx)!important}.cf .fst.err{color:#C83602!important}
+.cf .note{color:var(--tx3)!important}.cf .note a{color:var(--tx)!important}
+.cf .hp{background:none!important}
+.cside .bx{border-color:var(--ln-c)!important;background:var(--card-c)!important}.cside h3{color:var(--tx)!important}.cside p{color:var(--tx2)!important}.cside li{color:var(--tx2)!important;border-top-color:rgba(0,0,0,.1)!important}.cside .ml{color:var(--tx)!important}
+.cside .bx .c2c{border-color:rgba(0,0,0,.5)!important}
+
+/* page Démo (calendrier) */
+.bkc{border-color:var(--ln-c)!important;background:var(--card-c)!important}
+.bkc .bk-h .kk{color:var(--tx3)!important}.bkc .bk-h p{color:var(--tx)!important}
+.bkc .c2c{border-color:rgba(0,0,0,.5)!important}
+.bk-note{color:var(--tx2)!important}.bk-note a{color:var(--tx)!important}
+.bk-nav b{color:var(--tx)!important}.bk-nav button{border-color:rgba(0,0,0,.2)!important;color:var(--tx)!important}
+.bk-grid i{color:var(--tx3)!important}.bk-grid span{color:#b4b3b0!important}
+.bk-grid button{color:var(--tx)!important;background:rgba(0,0,0,.05)!important}.bk-grid button:hover{background:rgba(0,0,0,.12)!important}
+.bk-grid button[aria-pressed=true]{background:var(--tx)!important;color:#fff!important}
+.bk-day{color:var(--tx2)!important}
+.bk-slots button{color:var(--tx)!important;border-color:rgba(0,0,0,.22)!important;background:transparent!important}.bk-slots button:hover{background:var(--tx)!important;color:#fff!important}
+.bk-back{color:var(--tx3)!important}.bk-sum{background:rgba(0,0,0,.06)!important;color:var(--tx)!important}
+.bk-form input{background:#fff!important;border-color:rgba(0,0,0,.16)!important;color:var(--tx)!important}.bk-form input:focus{border-color:var(--tx)!important}
+.bk-form button[type=submit]{background:var(--tx)!important;color:#fff!important}
+.bk-msg{color:#C83602!important}
+.bk-done .ok{background:var(--tx)!important;color:#fff!important}.bk-done h3{color:var(--tx)!important}.bk-done p{color:var(--tx2)!important}.bk-done b{color:var(--tx)!important}
+
+/* Studio : logos de références (fichiers blancs, passés en foncé) */
+.refx .otop{border-top-color:rgba(0,0,0,.14)!important;color:var(--tx3)!important}.refx .otop span:first-child{color:#333!important}
+.refx img{filter:invert(1);opacity:.7!important}.refx li:hover img{opacity:1!important}
+
+/* agent IA : le bouton rond reste lisible sur fond clair, le panneau garde son style sombre */
+#mfvLaunch svg{background:#17171a;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#mfvLaunch .tip{color:#fff;background:#17171a;padding:6px 10px;border-radius:2px}
+
+/* bandeau de cookies en clair */
+html body .ck{background:#fff!important;color:var(--tx)!important;border-color:rgba(0,0,0,.14)!important;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)!important}
+html body .ck b{color:var(--tx)!important}html body .ck p{color:var(--tx2)!important}html body .ck p a{color:var(--tx)!important}
+html body .ck button{background:transparent!important;color:var(--tx)!important;border:1px solid rgba(0,0,0,.4)!important}html body .ck button:hover{background:var(--tx)!important;color:#fff!important}
