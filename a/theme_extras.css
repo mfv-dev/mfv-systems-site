@@ -187,3 +187,15 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 .lp .mor .mbt em.g{display:none}
 .lp .mor .mim{width:34%}
 }
+
+/* Fond du bloc maquette : la bulle MFV (irisée) à la place de l'orange */
+.lp .mor{background:radial-gradient(60% 80% at 12% 18%,#F4B8C5,transparent 70%),radial-gradient(55% 80% at 88% 22%,#F7D36B,transparent 70%),radial-gradient(60% 90% at 70% 100%,#9EC3F2,transparent 70%),radial-gradient(50% 80% at 8% 100%,#C6B4F2,transparent 70%),#f3ecf6!important}
+.lp .mor .mbub{position:absolute!important;right:-6%;top:-38%;width:62%;aspect-ratio:1;background:url(/a/bulle_ia.png) center/contain no-repeat;opacity:.95;filter:drop-shadow(0 18px 40px rgba(90,60,140,.3));pointer-events:none;z-index:0;left:auto;bottom:auto}
+.lp .mor .mtag{color:#18181c}
+.lp .mor .mmk{box-shadow:0 -10px 40px rgba(70,40,110,.25)}
+.lp .mor .mchip{background:#fff}
+.lp .mor .mim{background:linear-gradient(135deg,#F4B8C5,#F7D36B 40%,#9EC3F2 75%,#C6B4F2)}
+.lp .mor .mbub{right:5%;top:14%;width:36%;z-index:2;opacity:1}
+.lp .mor .mim{display:none}
+.lp .mor .mtx{max-width:60%}
+@media(max-width:600px){.lp .mor .mbub{width:44%;right:3%;top:18%}.lp .mor .mtx{max-width:62%}}
