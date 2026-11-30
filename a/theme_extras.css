@@ -153,3 +153,6 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 .lp.dk2 .ms .mh em{color:#e6e6ea!important}
 .lp.dk2 .mbig span{color:#c8c8d0!important}
 .lp.dk2 .lpg{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 96px),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 96px)!important}
+
+/* Fond fixe : plus haut que l écran pour que le décalage au défilement ne laisse pas de bord en bas de page */
+#bgv{inset:0 0 -10% 0!important}

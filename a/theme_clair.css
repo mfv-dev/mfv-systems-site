@@ -1,4 +1,4 @@
-#bgv{background:radial-gradient(45% 38% at 10% 6%,rgba(123,63,228,.22),transparent 70%),radial-gradient(40% 35% at 92% 14%,rgba(200,54,2,.18),transparent 70%),radial-gradient(50% 40% at 50% 100%,rgba(59,130,246,.14),transparent 70%),#f4f3f0!important}
+#bgv{background:radial-gradient(45% 38% at 10% 6%,rgba(123,63,228,.22),transparent 70%),radial-gradient(40% 35% at 92% 14%,rgba(200,54,2,.18),transparent 70%),radial-gradient(50% 40% at 50% 91%,rgba(59,130,246,.14),transparent 70%),#f4f3f0!important}
 #bgv+div{opacity:.15!important}
 body{background:#f4f3f0!important;color:#1d1d20!important}
 nav{background:rgba(244,243,240,.85)!important;border-color:rgba(0,0,0,.08)!important}
