@@ -222,3 +222,8 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 .vclic .vsnd:hover{background:rgba(20,20,24,.8);transform:scale(1.06)}
 .vclic .vsnd svg{width:22px;height:22px;fill:#fff}
 .vclic .vsnd .sx{display:none}.vclic.muted .vsnd .sw{display:none}.vclic.muted .vsnd .sx{display:block}
+
+/* Lien LinkedIn de l'équipe */
+.lkd{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font:400 12px GM,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#55555b;text-decoration:none;border:1px solid rgba(0,0,0,.18);border-radius:99px;padding:6px 12px;transition:background .2s,color .2s,border-color .2s}
+.lkd svg{width:14px;height:14px;fill:currentColor}
+.lkd:hover{background:#18181c;color:#fff;border-color:#18181c}
