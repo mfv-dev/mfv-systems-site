@@ -141,3 +141,8 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 .isim .st b,.isim .st b.v{color:#18181c!important}
 .isim .ln{stroke:#18181c!important}
 .isim stop{stop-color:#7B3FE4!important}
+
+/* Bloc orange du panneau violet : même orange vif que « Il existe une meilleure façon » (au lieu du brun) */
+.lp .mor{background:url(/a/orange_vague.jpg) 50% 6%/cover;isolation:isolate}
+.lp .mor:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(80% 110% at 30% 100%,#ff7a2f,transparent 70%),radial-gradient(70% 90% at 85% 90%,#C83602,transparent 70%),linear-gradient(to top,rgba(255,122,47,.55),transparent 75%)}
+.lp .mor>*{position:relative;z-index:1}
