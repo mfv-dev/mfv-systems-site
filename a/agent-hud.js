@@ -78,7 +78,22 @@
     '#mfvAgent .m.cta{background:none;border:0;padding:0}' +
     '#mfvAgent #mfvForm button:disabled{opacity:.5;cursor:default}' +
     '' +
-    '@media(hover:none){#mfvIn{font-size:16px}}';
+    '@media(hover:none){#mfvIn{font-size:16px}}' +
+    '#mfvAgent .hero,#mfvAgent .hb,#mfvAgent .glow{transition:all .45s cubic-bezier(.2,.8,.2,1)}' +
+    '#mfvAgent.compact .hb{width:60px;height:60px;margin-top:12px}' +
+    '#mfvAgent.compact .hero .mst{display:none}' +
+    '#mfvAgent.compact .hero .glow{width:130px;height:110px}' +
+    '#mfvAgent.compact .hero{padding-bottom:2px}' +
+    '#mfvAgent .xbk{align-self:stretch;display:flex;flex-direction:column;gap:8px;animation:xin .35s ease-out}' +
+    '#mfvAgent .xbk .ch{display:flex;flex-wrap:wrap;gap:8px}' +
+    '#mfvAgent .xbk .ch button{font:400 13px G,sans-serif;color:#dcdce2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:8px 13px;cursor:pointer}' +
+    '#mfvAgent .xbk .ch button:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}' +
+    '#mfvAgent .xbk input{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:12px;color:#fff;font:400 14px G,sans-serif;padding:10px 12px;outline:0}' +
+    '#mfvAgent .xbk input::placeholder{color:#8e8e95}#mfvAgent .xbk input:focus{border-color:rgba(198,180,242,.7)}' +
+    '#mfvAgent .xbk .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}' +
+    '#mfvAgent .xbk .go{align-self:flex-start;font:500 14px G,sans-serif;color:#18181c;background:linear-gradient(135deg,#F4B8C5,#F7D36B 35%,#9EC3F2 70%,#C6B4F2);border:0;border-radius:99px;padding:10px 18px;cursor:pointer}' +
+    '#mfvAgent .xbk .go:disabled{opacity:.5}#mfvAgent .xbk .er{color:#F4B8C5;font-size:13px}' +
+    '@media(hover:none){#mfvAgent .xbk input{font-size:16px}}';
 
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -132,7 +147,7 @@
     }
     function addCta() {
       var d = document.createElement('div'); d.className = 'm cta';
-      d.innerHTML = '<a href="' + DEMO_URL + '">Prendre rendez-vous</a>'; msgs.appendChild(d); msgs.scrollTop = 1e6;
+      d.innerHTML = '<a href="' + DEMO_URL + '" data-rdv="1">Prendre rendez-vous</a>'; msgs.appendChild(d); msgs.scrollTop = 1e6;
     }
     function think(on) {
       box.classList.toggle('think', on);
@@ -142,14 +157,14 @@
       sug.innerHTML = '';
       if (!show) return;
       SUGGEST.forEach(function (q) { var b = document.createElement('button'); b.type = 'button'; b.textContent = q; sug.appendChild(b); });
-      var a = document.createElement('a'); a.href = DEMO_URL; a.textContent = 'Prendre rendez-vous'; sug.appendChild(a);
+      var a = document.createElement('button'); a.type = 'button'; a.setAttribute('data-rdv', '1'); a.textContent = 'Prendre rendez-vous'; sug.appendChild(a);
     }
     function lock(on) { busy = on; send.disabled = on; }
 
     /* Appel au vrai agent (même point d'accès et même format que l'agent déjà branché) */
     function ask(q) {
       q = q.trim(); if (!q || busy) return;
-      lock(true); suggestions(false);
+      lock(true); suggestions(false); box.classList.add('compact');
       add(q, 'u'); history.push({ role: 'user', content: q });
       think(true);
       var finish = function (text, cta) {
@@ -166,6 +181,51 @@
         .catch(function () { finish(FAIL, true); });
     }
 
+
+    /* Prise de rendez-vous dans l'agent : créneaux lus sur le vrai agenda (/api/slots), réservation vérifiée côté serveur (/api/book) */
+    var DOW = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    function dayLabel(d) { var t = new Date(d + 'T12:00:00'); return DOW[t.getDay()] + ' ' + t.getDate() + '/' + ('0' + (t.getMonth() + 1)).slice(-2); }
+    function panel(html) { var d = document.createElement('div'); d.className = 'xbk'; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = 1e6; return d; }
+    function say(t) { add(t, 'a'); }
+    function startBooking() {
+      if (busy) return; suggestions(false); box.classList.add('compact'); busy = true; think(true);
+      fetch('/api/slots').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+        think(false); busy = false;
+        var days = Object.keys(j.days || {}).sort().slice(0, 8);
+        if (!days.length) return say('Aucun créneau libre pour le moment. Écrivez-nous à contact@mfv-systems.fr.');
+        say('Avec plaisir. Voici les prochains jours disponibles pour un appel de 30 minutes.');
+        var p = panel('<div class="ch">' + days.map(function (d) { return '<button type="button" data-day="' + d + '">' + dayLabel(d) + '</button>'; }).join('') + '</div>');
+        p.addEventListener('click', function (e) { var b = e.target.closest('[data-day]'); if (!b) return; pickDay(j.days, b.getAttribute('data-day'), p); });
+      }).catch(function () { think(false); busy = false; window.location.href = DEMO_URL; });
+    }
+    function pickDay(all, day, prev) {
+      prev.remove(); add(dayLabel(day), 'u');
+      var p = panel('<div class="ch">' + all[day].map(function (t) { return '<button type="button" data-time="' + t + '">' + t + '</button>'; }).join('') + '</div>');
+      p.addEventListener('click', function (e) { var b = e.target.closest('[data-time]'); if (!b) return; pickTime(day, b.getAttribute('data-time'), p); });
+    }
+    function pickTime(day, time, prev) {
+      prev.remove(); add(time, 'u'); say('Parfait. Il me faut quelques informations pour confirmer.');
+      var p = panel('<input name="name" placeholder="Votre nom" autocomplete="name" maxlength="120"><input name="hotel" placeholder="Votre établissement" autocomplete="organization" maxlength="160"><input name="phone" type="tel" placeholder="Téléphone" autocomplete="tel" maxlength="30"><input name="email" type="email" placeholder="E-mail (pour recevoir l\'invitation)" autocomplete="email" maxlength="160"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="er" role="alert"></div><button type="button" class="go">Confirmer le rendez-vous</button>');
+      var go = p.querySelector('.go'), er = p.querySelector('.er');
+      function val(n) { return p.querySelector('[name=' + n + ']').value.trim(); }
+      go.addEventListener('click', function () {
+        if (!val('name')) { er.textContent = 'Indiquez votre nom.'; return; }
+        if (val('phone').replace(/\D/g, '').length < 8) { er.textContent = 'Indiquez un numéro de téléphone valide.'; return; }
+        er.textContent = ''; go.disabled = true; go.textContent = 'Envoi…';
+        fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day: day, time: time, name: val('name'), hotel: val('hotel'), phone: val('phone'), email: val('email'), website: val('website') }) })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (x) {
+            if (x.ok && x.j.ok) { p.remove(); say('C\'est confirmé : ' + (x.j.when || dayLabel(day) + ' à ' + time) + '. ' + (val('email') ? 'Une invitation vous est envoyée par e-mail.' : 'Nous vous rappelons à ce numéro.') + ' À très vite.'); return; }
+            go.disabled = false; go.textContent = 'Confirmer le rendez-vous';
+            var m = { taken: 'Ce créneau vient d\'être pris. Choisissez-en un autre.', rate: 'Trop de demandes. Réessayez plus tard ou écrivez à contact@mfv-systems.fr.', email: 'Cet e-mail ne semble pas valide.', phone: 'Ce numéro ne semble pas valide.' };
+            er.textContent = m[x.j.error] || 'La réservation n\'a pas abouti. Réessayez ou écrivez à contact@mfv-systems.fr.';
+            if (x.j.error === 'taken') { p.remove(); startBooking(); }
+          }).catch(function () { go.disabled = false; go.textContent = 'Confirmer le rendez-vous'; er.textContent = 'Connexion impossible. Réessayez.'; });
+      });
+      p.querySelector('input').focus({ preventScroll: true });
+    }
+    msgs.addEventListener('click', function (e) { var a = e.target.closest('[data-rdv]'); if (a) { e.preventDefault(); startBooking(); } });
+
     function open() {
       box.classList.add('on'); box.setAttribute('aria-hidden', 'false'); launch.setAttribute('aria-expanded', 'true'); launch.classList.add('hide');
       if (!started) {
@@ -179,7 +239,7 @@
     document.getElementById('mfvClose').addEventListener('click', close);
     inp.addEventListener('input', function () { box.classList.add('typing'); clearTimeout(inp._t); inp._t = setTimeout(function () { box.classList.remove('typing'); }, 900); });
     document.getElementById('mfvForm').addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; ask(v); });
-    sug.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) ask(b.textContent); });
+    sug.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-rdv')) startBooking(); else ask(b.textContent); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('on')) close(); });
     if (location.hash === '#ouvert') open();
     window.MFVAgent = { open: open, close: close };
