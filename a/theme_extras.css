@@ -83,3 +83,8 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 .outils .lgo svg{fill:#333!important}.outils .lgo b{color:#333!important}
 .outils .lgo:hover{background:#fff!important;border-color:rgba(0,0,0,.35)!important}
 .outils .lgo:hover svg{fill:#000!important}.outils .lgo:hover b{color:#000!important}
+
+/* Pastilles du panneau violet (Gratuit, Offerte, Sur mesure…) : plus lisibles, même style */
+.lp.dk2 .ms .mh em{color:#e4defa!important;border-color:rgba(255,255,255,.45)!important}
+.lp.dk2 .ms:first-of-type .mh em{color:#ffb27a!important;border-color:rgba(255,178,122,.8)!important}
+.lp.dk2 .mbig span{color:#cfc8ea!important}
