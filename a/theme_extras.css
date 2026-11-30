@@ -199,3 +199,16 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 .lp .mor .mim{display:none}
 .lp .mor .mtx{max-width:60%}
 @media(max-width:600px){.lp .mor .mbub{width:44%;right:3%;top:18%}.lp .mor .mtx{max-width:62%}}
+
+/* Bulle du bloc maquette : elle flotte, cligne des yeux et le regard balaie doucement */
+.lp .mor .mbub{background:none!important;filter:none!important}
+.lp .mor .mbf{position:absolute;inset:0;animation:mbfl2 4s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(90,60,140,.28))}
+.lp .mor .mbf .msp,.lp .mor .mbf .mfc{position:absolute;inset:0;width:100%;height:100%}
+.lp .mor .mbf .mr{position:absolute;left:-29%;top:-29%;width:158%;height:158%;overflow:visible;fill:none;stroke-linecap:round}
+.lp .mor .mbf .mr path{stroke:url(#mfvbrg);stroke-width:3.2}.lp .mor .mbf .mr.b{opacity:.6}
+.lp .mor .mbf .mey{transform-box:fill-box;transform-origin:50% 50%;animation:mbbl2 4.6s infinite}
+.lp .mor .mbf .mfa{animation:mblk2 7s ease-in-out infinite}
+@keyframes mbfl2{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes mbbl2{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes mblk2{0%,100%{transform:translate(0,0)}30%{transform:translate(8px,-2px)}65%{transform:translate(-8px,2px)}}
+@media(prefers-reduced-motion:reduce){.lp .mor .mbf,.lp .mor .mbf *{animation:none!important}}
