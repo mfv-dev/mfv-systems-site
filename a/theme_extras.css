@@ -227,3 +227,9 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 .lkd{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font:400 12px GM,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#55555b;text-decoration:none;border:1px solid rgba(0,0,0,.18);border-radius:99px;padding:6px 12px;transition:background .2s,color .2s,border-color .2s}
 .lkd svg{width:14px;height:14px;fill:currentColor}
 .lkd:hover{background:#18181c;color:#fff;border-color:#18181c}
+
+/* Petit bonhomme MFV affiché en grand */
+.bhbox{display:flex;flex-direction:column;align-items:center;gap:26px;padding:20px 0}
+.bhcap{font:400 11px GM,ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#6e6e76}
+.bonhomme.bh404{position:absolute;right:max(7%,calc(50% - 560px));top:50%;transform:translateY(-50%);width:min(280px,36vw);margin:0}
+@media(max-width:900px){.bonhomme.bh404{position:relative;right:auto;top:auto;transform:none;margin:30px auto 0}}

@@ -494,6 +494,7 @@ body{background:#1c1c1f}
  <span class="k">&lt; Erreur 404 &gt;</span>
  <h1>Cette page<br><span>n’existe pas.</span></h1>
  <p class="sb" style="max-width:640px">Le lien est peut-être ancien ou mal écrit. Revenez à l’accueil, ou écrivez-nous.</p>
+ <div class="bonhomme bh404"></div>
  <div class="cts" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px"><a class="btn" href="/">Retour à l’accueil</a><a class="btn g" href="/contact">Nous contacter</a></div>
 </div></header>
 
@@ -544,4 +545,5 @@ nav.querySelectorAll('ul>li.dd').forEach(li=>{const t=li.querySelector(':scope>a
 h+='<div class="mcta"><a href="/contact">Démarrer un projet</a><a class="g" href="/demo">Réserver un appel</a></div>';
 m.innerHTML=h;b.onclick=()=>document.body.classList.toggle('mnav-on');m.addEventListener('click',e=>{if(e.target.tagName=='A')document.body.classList.remove('mnav-on')});})();
 </script>
+<script src="/a/bonhomme.js?v=1" defer></script>
 </body></html>
