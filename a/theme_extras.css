@@ -121,3 +121,7 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 .dbr i.ac{background:#C83602!important}
 .dnt p{background:rgba(255,255,255,.7)!important;color:#3a3a40!important}
 .dnt p.ai{border:1px solid rgba(24,24,28,.25)!important;color:#18181c!important;background:#fff!important}
+
+/* Cadre du film d'accueil : l'ombre ne doit plus être coupée net en bas (trait visible) */
+.hero.blk{padding-bottom:110px}
+.hv{box-shadow:0 24px 60px -12px rgba(40,30,70,.28)!important;border-color:rgba(255,255,255,.5)!important}
