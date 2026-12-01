@@ -34,7 +34,7 @@
   ];
 
   var css = '' +
-    '#mfvBienvenue{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,10,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;font-family:G,system-ui,sans-serif;color:#1f1f22}' +
+    '#mfvBienvenue{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,10,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;font-family:G,system-ui,sans-serif;color:#1f1f22}' +
     '#mfvBienvenue.on{opacity:1;visibility:visible}' +
     '#mfvBienvenue *{box-sizing:border-box;margin:0}' +
     '#mfvBienvenue .bx{position:relative;width:min(580px,100%);background:#f2f2f0;border:1px solid rgba(0,0,0,.14);padding:34px 34px 24px;transform:translateY(14px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}' +
@@ -123,8 +123,8 @@
   function wait() {
     if (shown) return;
     if (document.querySelector('.ck') && tries++ < 1200) return setTimeout(wait, 150);
-    shown = true; setTimeout(build, document.querySelector('.ck') ? 0 : 250);
+    shown = true; build();
   }
   /* sans bandeau de cookies : la fenêtre arrive après une demi-seconde, sans attendre la fin du chargement de la page (vidéos, images) */
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(wait, 500); }); else setTimeout(wait, 500);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { wait(); }); else wait();
 })();

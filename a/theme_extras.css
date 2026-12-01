@@ -238,3 +238,15 @@ html body .ck button{background:transparent!important;color:var(--tx)!important;
 .proof{display:inline-flex;align-items:center;gap:10px;margin:22px auto 0;padding:9px 18px;border-radius:99px;font:500 14px G,system-ui,sans-serif;color:#18181c;background:linear-gradient(120deg,rgba(244,184,197,.45),rgba(247,211,107,.4),rgba(158,195,242,.45));border:1px solid rgba(255,255,255,.85);box-shadow:0 6px 20px rgba(80,50,120,.08)}
 .proof i{width:8px;height:8px;border-radius:50%;background:#C83602;flex:none}
 @media(max-width:600px){.proof{font-size:13px;padding:8px 14px;text-align:left}}
+
+/* cartes d'accueil : touches pastel (rose, bleu, lilas) */
+.cd2.p1{background:linear-gradient(160deg,#fde6ec 0%,#fdf1e3 100%)!important;border-color:rgba(214,120,140,.32)!important}
+.cd2.p2{background:linear-gradient(160deg,#e2edfc 0%,#ece8fb 100%)!important;border-color:rgba(90,130,200,.30)!important}
+.cd2.p3{background:linear-gradient(160deg,#ebe4fc 0%,#fde8f1 100%)!important;border-color:rgba(130,100,200,.30)!important}
+.cd2.p1 svg :not(text){stroke:rgba(176,72,102,.8)!important}.cd2.p2 svg :not(text){stroke:rgba(52,98,168,.8)!important}.cd2.p3 svg :not(text){stroke:rgba(110,80,190,.8)!important}
+.cd2.p1 .c2l{background:#d9667f!important}.cd2.p2 .c2l{background:#4a7fd0!important}.cd2.p3 .c2l{background:#8a68d8!important}
+.cd2.p1 .c2f{color:#b04866!important}.cd2.p2 .c2f{color:#3462a8!important}.cd2.p3 .c2f{color:#6e50be!important}
+.cd2.p1 .c2i,.cd2.p2 .c2i,.cd2.p3 .c2i{border-color:rgba(0,0,0,.08)!important}
+.cd2.p1 svg rect:nth-of-type(1){fill:rgba(255,255,255,.8)}.cd2.p1 svg rect:nth-of-type(4){fill:#F4B8C5}.cd2.p1 svg rect:nth-of-type(5){fill:rgba(247,211,107,.55)}
+.cd2.p2 svg rect:nth-of-type(1){fill:rgba(255,255,255,.8)}.cd2.p2 svg rect:nth-of-type(2){fill:rgba(158,195,242,.7)}.cd2.p2 svg rect:nth-of-type(3){fill:rgba(198,180,242,.7)}.cd2.p2 svg rect:nth-of-type(4){fill:rgba(244,184,197,.7)}.cd2.p2 svg rect:nth-of-type(5){fill:rgba(247,211,107,.45)}
+.cd2.p3 svg rect:nth-of-type(1){fill:rgba(198,180,242,.6)}.cd2.p3 svg rect:nth-of-type(2){fill:rgba(158,195,242,.5)}.cd2.p3 svg circle:nth-of-type(1){fill:rgba(247,211,107,.8)}.cd2.p3 svg circle:nth-of-type(n+3){fill:rgba(244,184,197,.9)}

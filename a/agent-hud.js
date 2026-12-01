@@ -17,7 +17,7 @@
     '#mfvLaunch .r{position:absolute;left:-29%;top:-29%;width:158%;height:158%;overflow:visible;fill:none;stroke-linecap:round}' +
     '#mfvLaunch .r path{stroke:url(#mfvbrg);stroke-width:3.2}#mfvLaunch .r.b{opacity:.6}' +
     '#mfvLaunch .sh{position:absolute;left:14%;right:14%;bottom:-16px;height:9px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);animation:mfvbsh 4s ease-in-out infinite}' +
-    '#mfvLaunch .face{transition:transform .35s cubic-bezier(.2,.8,.2,1)}' +
+    '#mfvLaunch .face{will-change:transform}' +
     '#mfvLaunch .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:mfvbbl 4.6s infinite}' +
     '#mfvLaunch:hover .fl{animation-duration:1.6s}' +
     '@keyframes mfvbfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes mfvbsh{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.8);opacity:.6}}@keyframes mfvbbl{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}' +
@@ -112,7 +112,18 @@
     '</div>';
 
   function mount() {
-    document.addEventListener('pointermove', function (e) { var b = document.getElementById('mfvLaunch'), f = b && b.querySelector('.face'); if (!f) return; var r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 300); f.style.transform = 'translate(' + (dx / d * m * 13).toFixed(1) + 'px,' + (dy / d * m * 11).toFixed(1) + 'px)'; }, { passive: true });
+    (function () {
+      var mx = null, my = null, run = false, cx = 0, cy = 0;
+      function tick() {
+        var b = document.getElementById('mfvLaunch'), f = b && b.querySelector('.face'); if (!f) { run = false; return; }
+        var tx = 0, ty = 0;
+        if (mx !== null) { var r = b.getBoundingClientRect(), dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 300); tx = dx / d * m * 13; ty = dy / d * m * 11; }
+        cx += (tx - cx) * .22; cy += (ty - cy) * .22;
+        f.style.transform = 'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0)';
+        if (Math.abs(tx - cx) > .03 || Math.abs(ty - cy) > .03) requestAnimationFrame(tick); else run = false;
+      }
+      document.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; if (!run) { run = true; requestAnimationFrame(tick); } }, { passive: true });
+    })();
     var wrap = document.createElement('div'); wrap.innerHTML = html;
     while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
     init();
