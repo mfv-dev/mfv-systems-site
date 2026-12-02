@@ -226,7 +226,7 @@
         fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day: day, time: time, name: val('name'), hotel: val('hotel'), phone: val('phone'), email: val('email'), website: val('website') }) })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (x) {
-            if (x.ok && x.j.ok) { p.remove(); say('C\'est confirmé : ' + (x.j.when || dayLabel(day) + ' à ' + time) + '. ' + (val('email') ? 'Une invitation vous est envoyée par e-mail.' : 'Nous vous rappelons à ce numéro.') + ' À très vite.'); return; }
+            if (x.ok && x.j.ok) { if (window.mfvTrackDemo) window.mfvTrackDemo(); p.remove(); say('C\'est confirmé : ' + (x.j.when || dayLabel(day) + ' à ' + time) + '. ' + (val('email') ? 'Une invitation vous est envoyée par e-mail.' : 'Nous vous rappelons à ce numéro.') + ' À très vite.'); return; }
             go.disabled = false; go.textContent = 'Confirmer le rendez-vous';
             var m = { taken: 'Ce créneau vient d\'être pris. Choisissez-en un autre.', rate: 'Trop de demandes. Réessayez plus tard ou écrivez à contact@mfv-systems.fr.', email: 'Cet e-mail ne semble pas valide.', phone: 'Ce numéro ne semble pas valide.' };
             er.textContent = m[x.j.error] || 'La réservation n\'a pas abouti. Réessayez ou écrivez à contact@mfv-systems.fr.';
