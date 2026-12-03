@@ -300,3 +300,14 @@ section.outils.rfs .otop span,section.outils.rfs .otop span:first-child{color:#c
 @media(max-width:900px){nav .r .lsw{display:none}.lsw-f{display:flex;margin:0 0 10px}}
 @media(max-width:600px){.cta2{flex-wrap:wrap}.cta2 .btn{white-space:normal;height:auto;min-height:44px;padding:10px 20px;text-align:center;line-height:1.25}}
 @media(min-width:901px) and (max-width:1240px){nav .r .tel{display:none}}
+/* Rythme vertical resserré (ordinateur) */
+@media(min-width:901px){
+section.blk:not([style*="padding"]){padding-top:80px!important;padding-bottom:36px!important}
+section.wsec{padding:80px 0!important}
+.ph1{padding:130px 0 56px!important}
+.fin{padding-top:90px!important}
+.pgx{padding:64px 0!important}
+.pfg{margin-top:44px!important}
+.cards3[style*="margin-top:70px"]{margin-top:44px!important}
+.lp{padding:64px 64px 56px!important}
+}
