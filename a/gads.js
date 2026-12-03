@@ -70,7 +70,11 @@
   /* Clic sur un téléphone ou un e-mail : événement GA4 seulement (pas de conversion Ads), si le visiteur a accepté. */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="mailto:"]');
-    if (a && loaded && !PREVIEW) gtag('event', 'contact_click', { method: a.getAttribute('href').indexOf('tel:') === 0 ? 'tel' : 'mailto' });
+    if (a && loaded && !PREVIEW) {
+      var isTel = a.getAttribute('href').indexOf('tel:') === 0;
+      gtag('event', 'contact_click', { method: isTel ? 'tel' : 'mailto' });
+      if (isTel) gtag('event', 'conversion', { 'send_to': 'AW-18514632138/FgQMCP_Gz8QdEMq7u_xE' });
+    }
   });
 
   /* 3. Bandeau : « Accepter » et « Refuser » de même poids. */
