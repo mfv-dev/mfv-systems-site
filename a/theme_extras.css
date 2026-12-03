@@ -321,3 +321,6 @@ details.xqa summary::after{content:"+";font:400 22px GM,ui-monospace,monospace;f
 details.xqa[open] summary::after{content:"\2212"}
 details.xqa .xan{padding:0 0 24px;max-width:760px}
 details.xqa .xan p{font-size:16.5px;line-height:1.7;margin-bottom:12px}
+.wsec .xfq{margin-left:auto;margin-right:auto;max-width:900px}
+.wsec:has(.xfq) .k{display:block;text-align:center}
+.wsec:has(.xfq) h2{text-align:center;margin-left:auto;margin-right:auto}
