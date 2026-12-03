@@ -311,3 +311,13 @@ section.wsec{padding:80px 0!important}
 .cards3[style*="margin-top:70px"]{margin-top:44px!important}
 .lp{padding:64px 64px 56px!important}
 }
+/* FAQ (pages produit) */
+.xfq{max-width:880px;margin-top:44px}
+details.xqa{border-bottom:1px solid rgba(0,0,0,.14)}
+details.xqa:first-child{border-top:1px solid rgba(0,0,0,.14)}
+details.xqa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;font-size:19px;font-weight:500;letter-spacing:-.015em}
+details.xqa summary::-webkit-details-marker{display:none}
+details.xqa summary::after{content:"+";font:400 22px GM,ui-monospace,monospace;flex:none}
+details.xqa[open] summary::after{content:"\2212"}
+details.xqa .xan{padding:0 0 24px;max-width:760px}
+details.xqa .xan p{font-size:16.5px;line-height:1.7;margin-bottom:12px}
