@@ -299,3 +299,4 @@ section.outils.rfs .otop span,section.outils.rfs .otop span:first-child{color:#c
 .fb{align-items:center}
 @media(max-width:900px){nav .r .lsw{display:none}.lsw-f{display:flex;margin:0 0 10px}}
 @media(max-width:600px){.cta2{flex-wrap:wrap}.cta2 .btn{white-space:normal;height:auto;min-height:44px;padding:10px 20px;text-align:center;line-height:1.25}}
+@media(min-width:901px) and (max-width:1240px){nav .r .tel{display:none}}
