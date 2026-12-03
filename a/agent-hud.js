@@ -134,7 +134,7 @@
         hS = document.getElementById('hS'), sug = document.getElementById('mfvSug'),
         launch = document.getElementById('mfvLaunch'), send = document.getElementById('mfvSend');
     var started = false, busy = false, history = [];
-    var time = function () { return new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
+    var time = function () { return new Date().toLocaleTimeString(window.MFV_LOCALE || 'fr-FR', { hour: '2-digit', minute: '2-digit' }); };
 
     /* Même accueil et mêmes questions rapides que l'agent déjà en place */
     var GREETING = 'Bonjour, je réponds à vos questions sur MFV : produits, fonctionnement, commissions. Que voulez-vous savoir ?';
@@ -194,7 +194,7 @@
 
 
     /* Prise de rendez-vous dans l'agent : créneaux lus sur le vrai agenda (/api/slots), réservation vérifiée côté serveur (/api/book) */
-    var DOW = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    var DOW = ({ en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], es: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'] })[window.MFV_LANG] || ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
     function dayLabel(d) { var t = new Date(d + 'T12:00:00'); return DOW[t.getDay()] + ' ' + t.getDate() + '/' + ('0' + (t.getMonth() + 1)).slice(-2); }
     function panel(html) { var d = document.createElement('div'); d.className = 'xbk'; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = 1e6; return d; }
     function say(t) { add(t, 'a'); }

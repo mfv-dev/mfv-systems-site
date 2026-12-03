@@ -7,7 +7,7 @@
   if (!els.length) return;
   var st = document.createElement('style'); st.textContent = SEL.split(',').map(function (s) { return s.trim(); }).join(',') + '{font-variant-numeric:tabular-nums}'; document.head.appendChild(st);
   var RX = /^(\D*?)(\d(?:[\d   ]*\d)?(?:[.,]\d+)?)([\s\S]*)$/;
-  var fmt = function (n, dec) { return n.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/ /g, ' '); };
+  var fmt = function (n, dec) { return n.toLocaleString(window.MFV_LOCALE || 'fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/ /g, ' '); };
   var items = [];
   els.forEach(function (el) {
     var txt = el.textContent, m = RX.exec(txt.trim()); if (!m) return;

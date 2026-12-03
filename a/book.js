@@ -20,8 +20,8 @@
   }
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-  var dFmt = new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
-  var mFmt = new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+  var dFmt = new Intl.DateTimeFormat(window.MFV_LOCALE || 'fr-FR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+  var mFmt = new Intl.DateTimeFormat(window.MFV_LOCALE || 'fr-FR', { timeZone: 'UTC', month: 'long', year: 'numeric' });
   var key = function (y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); };
   var parse = function (k) { var p = k.split('-'); return { y: +p[0], m: +p[1] - 1, d: +p[2] }; };
   var dateOf = function (k) { var p = parse(k); return new Date(Date.UTC(p.y, p.m, p.d)); };

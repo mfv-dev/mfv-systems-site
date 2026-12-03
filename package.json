@@ -4,5 +4,9 @@
   "description": "Site vitrine MFV Systems. Les pages sont statiques, seule la fonction api/lead.js tourne côté serveur.",
   "dependencies": {
     "nodemailer": "^6.9.14"
+  },
+  "scripts": {
+    "i18n": "python3 scripts/i18n.py build",
+    "i18n:todo": "python3 scripts/i18n.py extract"
   }
 }

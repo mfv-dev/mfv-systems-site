@@ -32,6 +32,7 @@ module.exports = async (req, res) => {
   const hotel = clean(body.hotel, 160);
   const phone = clean(body.phone, 40);
   const situation = clean(body.situation, 160);
+  const page = clean(body.page, 80);
   const message = String(body.message || '').trim().slice(0, 4000);
   const isContact = Boolean(name || hotel || message);
 
@@ -62,6 +63,7 @@ module.exports = async (req, res) => {
           'E-mail : ' + email,
           'Téléphone : ' + (phone || '-'),
           'Situation : ' + (situation || '-'),
+          'Page : ' + (page || 'contact'),
           '',
           'Message :',
           message || '-',
