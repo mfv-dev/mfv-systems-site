@@ -552,7 +552,7 @@ body{background:#1c1c1f}
  <div class="fd"><label for="hotel">Établissement ou entreprise <span class="rq">*</span></label><input id="hotel" name="hotel" type="text" required autocomplete="organization"></div></div>
  <div class="row"><div class="fd"><label for="email">Email <span class="rq">*</span></label><input id="email" name="email" type="email" required autocomplete="email"></div>
  <div class="fd"><label for="phone">Téléphone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div></div>
- <div class="fd"><label for="situation">Votre besoin</label><select id="situation" name="situation"><option value="">Choisir…</option><optgroup label="Entreprise, tous secteurs"><option>Création ou refonte de site web</option><option>Référencement et visibilité sur Google</option><option>CRM sur mesure</option><option>Logiciel ou application sur mesure</option><option>Exploitation de mes données</option><option>Identité visuelle</option><option>Photo, vidéo ou contenus</option></optgroup><optgroup label="Hôtellerie"><option>Un moteur de réservation directe</option><option>Pas de site web (hôtel)</option><option>Un site, mais pas de moteur de réservation</option><option>Trop de dépendance aux OTA</option><option>Une plateforme que je loue (D-EDGE, SiteMinder…)</option><option>Analyse de mes réservations (MFV Insight)</option></optgroup><option>Autre</option></select></div>
+ <div class="fd"><label for="situation">Votre besoin</label><select id="situation" name="situation"><option value="">Choisir…</option><optgroup label="Entreprise, tous secteurs"><option>Création ou refonte de site web</option><option>Référencement et visibilité sur Google</option><option>Publicité Google Ads</option><option>CRM sur mesure</option><option>Logiciel ou application sur mesure</option><option>Exploitation de mes données</option><option>Identité visuelle</option><option>Agent IA ou automatisation</option><option>Photo, vidéo ou contenus</option></optgroup><optgroup label="Hôtellerie"><option>Un moteur de réservation directe</option><option>Pas de site web (hôtel)</option><option>Un site, mais pas de moteur de réservation</option><option>Trop de dépendance aux OTA</option><option>Une plateforme que je loue (D-EDGE, SiteMinder…)</option><option>Analyse de mes réservations (MFV Insight)</option></optgroup><option>Autre</option></select></div>
  <div class="fd"><label for="message">Votre message <span class="rq">*</span></label><textarea id="message" name="message" required placeholder="Votre projet, votre site actuel, ce que vous aimeriez changer…"></textarea></div>
  <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
  <div class="fst" id="status" role="status"></div>
@@ -616,6 +616,12 @@ form.addEventListener('submit',function(e){e.preventDefault();
   else if(r.status===400){st.className='fst err';st.textContent='Merci de vérifier votre adresse e-mail.'}
   else if(r.status===429){st.className='fst err';st.textContent='Trop de tentatives, réessayez dans quelques minutes.'}
   else throw 0}).catch(function(){st.className='fst err';st.textContent='L’envoi a échoué. Écrivez-nous directement à '+MAIL+'.'}).finally(function(){btn.disabled=false;btn.textContent='Envoyer'})})})();
+</script>
+<script>
+/* Le bouton cliqué sur une page de prestation (?besoin=...) règle le formulaire sur le bon besoin. Tout reste modifiable. */
+(function(){try{var b=new URLSearchParams(location.search).get('besoin');var f=document.getElementById('lead');if(!b||!f)return;
+var M={seo:['Référencement et visibilité sur Google',"Je souhaite un audit SEO de mon site."],ads:['Publicité Google Ads',"Je souhaite un audit de mon compte Google Ads."],site:['Création ou refonte de site web',''],crm:['CRM sur mesure',''],ia:['Agent IA ou automatisation',"Voici une tâche que j'aimerais automatiser :"],contenu:['Photo, vidéo ou contenus',''],hotel:['Un moteur de réservation directe','']};
+var m=M[b];if(!m)return;f.situation.value=m[0];if(m[1]&&!f.message.value.trim())f.message.value=m[1]+'\n\n';f.setAttribute('data-besoin',b)}catch(e){}})();
 </script>
 <script>
 /* Reprend les réponses du questionnaire d'accueil (stockées sur l'appareil du visiteur) pour pré-remplir le formulaire. Tout reste modifiable. */
