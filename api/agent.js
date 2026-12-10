@@ -5,6 +5,7 @@ const kb = require('../lib/kb');
 const llm = require('../lib/llm');
 const { build } = require('../lib/prompt');
 const { route } = require('../lib/router');
+const tools = require('../lib/tools');
 const crypto = require('crypto');
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -67,13 +68,28 @@ module.exports = async (req, res) => {
     const system = build({ coreKb, found });
     const msgs = hist.map((m) => ({ role: m.role, content: m.content })).concat([{ role: 'user', content: message }]);
 
-    let out;
-    try { out = await llm.complete({ model, system, messages: msgs, maxTokens: r.route === 'premium' ? 900 : 500 }); }
-    catch (e) {
+    let out, acc = { input_tokens: 0, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, output_tokens: 0 }, totalCost = 0, convo = msgs;
+    try {
+      for (let round = 0; round < 3; round++) {
+        out = await llm.complete({ model, system, messages: convo, tools: tools.DEFS, maxTokens: r.route === 'premium' ? 900 : 500 });
+        for (const k of Object.keys(acc)) acc[k] += out.usage[k] || 0;
+        totalCost += out.costUsd;
+        const calls = (out.content || []).filter((b) => b.type === 'tool_use');
+        if (out.stopReason !== 'tool_use' || !calls.length) break;
+        const results = [];
+        for (const c of calls) {
+          let res2;
+          try { res2 = await tools.run(c.name, c.input, { convId: session }); } catch (e) { res2 = { ok: false, error: 'erreur interne' }; }
+          results.push({ type: 'tool_result', tool_use_id: c.id, content: JSON.stringify(res2), is_error: !res2.ok });
+        }
+        convo = convo.concat([{ role: 'assistant', content: out.content }, { role: 'user', content: results }]);
+      }
+    } catch (e) {
       await q.query('INSERT INTO action_log (conv_id,actor,action,ok,detail) VALUES ($1,$2,$3,$4,$5)', [session, 'agent', 'llm_call', false, String(e.message).slice(0, 300)]);
       return res.status(502).json({ error: 'upstream' });
     }
     if (!out.text) return res.status(502).json({ error: 'empty' });
+    out.usage = acc; out.costUsd = totalCost;
 
     const raw = out.text;
     const flags = { cta: /\[\[CTA\]\]/.test(raw), human: /\[\[HUMAN\]\]/.test(raw), unsure: /\[\[UNSURE\]\]/.test(raw) };
