@@ -13,6 +13,9 @@ const MAX_MSG_CHARS = 2000;
 const MAX_TURNS = 80;          // messages visiteur par conversation
 const RATE = { windowMin: 10, perIp: 30 };
 
+// Une annonce de transmission à l'équipe n'est acceptée que si l'outil a réellement réussi pendant ce tour.
+const CLAIM = /\b(j'ai transmis|je transmets|je transmets|nous transmettons|a été transmise?|est transmise?|ai transféré|je transfère|demande (est )?transmise|i(?:'| ha)ve (forwarded|passed|sent)|i(?:'| a)m (forwarding|passing|sending)|has been (forwarded|passed on|sent)|ich leite|weitergeleitet|he transmitido|la transmito|ho trasmesso|la trasmetto)\b/i;
+const HONEST = "Je n'ai pas pu enregistrer votre demande pour le moment. Le plus simple est d'écrire à contact@mfv-systems.fr ou de réserver un échange avec l'équipe.";
 const clean = (t) => String(t || '').replace(/\[\[(CTA|HUMAN|UNSURE)\]\]/g, '').replace(/\s*[—–]\s*/g, ', ').trim();
 
 async function setting(q, key, fallback) {
@@ -68,18 +71,28 @@ module.exports = async (req, res) => {
     const system = build({ coreKb, found });
     const msgs = hist.map((m) => ({ role: m.role, content: m.content })).concat([{ role: 'user', content: message }]);
 
+    let toolOk = false, retried = false;
     let out, acc = { input_tokens: 0, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, output_tokens: 0 }, totalCost = 0, convo = msgs;
     try {
-      for (let round = 0; round < 3; round++) {
+      for (let round = 0; round < 4; round++) {
         out = await llm.complete({ model, system, messages: convo, tools: tools.DEFS, maxTokens: r.route === 'premium' ? 900 : 500 });
         for (const k of Object.keys(acc)) acc[k] += out.usage[k] || 0;
         totalCost += out.costUsd;
         const calls = (out.content || []).filter((b) => b.type === 'tool_use');
-        if (out.stopReason !== 'tool_use' || !calls.length) break;
+        if (out.stopReason !== 'tool_use' || !calls.length) {
+          // Annonce de transmission sans appel réussi de l'outil : on redemande une fois, sinon on corrige honnêtement.
+          if (!toolOk && !retried && CLAIM.test(out.text)) {
+            retried = true;
+            convo = convo.concat([{ role: 'assistant', content: out.content }, { role: 'user', content: "[Rappel système] Tu viens d'annoncer une transmission à l'équipe sans avoir appelé l'outil. Si le visiteur a donné son nom, son e-mail et son accord, appelle l'outil maintenant. Sinon, reformule sans prétendre avoir transmis quoi que ce soit." }]);
+            continue;
+          }
+          break;
+        }
         const results = [];
         for (const c of calls) {
           let res2;
           try { res2 = await tools.run(c.name, c.input, { convId: session }); } catch (e) { res2 = { ok: false, error: 'erreur interne' }; }
+          if (res2 && res2.ok) toolOk = true;
           results.push({ type: 'tool_result', tool_use_id: c.id, content: JSON.stringify(res2), is_error: !res2.ok });
         }
         convo = convo.concat([{ role: 'assistant', content: out.content }, { role: 'user', content: results }]);
@@ -89,6 +102,7 @@ module.exports = async (req, res) => {
       return res.status(502).json({ error: 'upstream' });
     }
     if (!out.text) return res.status(502).json({ error: 'empty' });
+    if (!toolOk && CLAIM.test(out.text)) out.text = HONEST;
     out.usage = acc; out.costUsd = totalCost;
 
     const raw = out.text;
