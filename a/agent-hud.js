@@ -149,10 +149,18 @@
         if (i >= txt.length) { clearInterval(s); done && done(); }
       }, 14);
     }
+    /* Mise en forme sûre des réponses : le texte est d'abord échappé, puis seuls le gras, les puces, les retours à la ligne et les liens https sont rendus */
+    function fmt(t) {
+      var h = String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      h = h.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>').replace(/^#{1,4}\s*(.+)$/gm, '<strong>$1</strong>');
+      h = h.replace(/^\s*[-*]\s+/gm, '• ');
+      h = h.replace(/(https:\/\/[^\s<)]+[^\s<).,;:!?])/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+      return h.replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
+    }
     function add(txt, who, done) {
       var d = document.createElement('div'); d.className = 'm ' + who;
       if (who === 'a') {
-        msgs.appendChild(d); type(d, txt, done);
+        msgs.appendChild(d); type(d, txt, function () { d.innerHTML = fmt(txt); msgs.scrollTop = 1e6; done && done(); });
       } else { d.textContent = txt; msgs.appendChild(d); done && done(); }
       msgs.scrollTop = 1e6; return d;
     }
