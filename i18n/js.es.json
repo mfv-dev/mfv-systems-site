@@ -35,8 +35,6 @@
 "En parler avec l’équipe": "Hablar con el equipo",
 "Réserver un appel de 30 minutes": "Reservar una llamada de 30 minutos",
 "← Modifier mes réponses": "← Modificar mis respuestas",
-"Bonjour, je réponds à vos questions sur MFV : produits, fonctionnement, commissions. Que voulez-vous savoir ?": "Hola, respondo a sus preguntas sobre MFV: productos, funcionamiento, comisiones. ¿Qué desea saber?",
-"Combien coûtent les OTA ?": "¿Cuánto cuestan las OTA?",
 "Je ne peux pas répondre pour le moment. Écrivez-nous à contact@mfv-systems.fr ou réservez un call.": "No puedo responder por el momento. Escríbanos a contact@mfv-systems.fr o reserve una llamada.",
 "Prendre rendez-vous": "Pedir cita",
 "Réfléchit": "Pensando",
@@ -84,5 +82,9 @@
 "En savoir plus": "Más información",
 "Refuser": "Rechazar",
 "Accepter": "Aceptar",
-"Gérer les cookies": "Gestionar cookies"
+"Gérer les cookies": "Gestionar cookies",
+"Bonjour, je réponds à vos questions sur MFV Systems : sites web, logiciels et solutions pour votre métier. Que voulez-vous savoir ?": "Hola, respondo a sus preguntas sobre MFV Systems: web, software y soluciones para su negocio. ¿Qué desea saber?",
+"Que pouvez-vous faire pour mon métier ?": "¿Qué pueden hacer por mi negocio?",
+"Pouvez-vous créer mon site web ?": "¿Pueden crear mi web?",
+"Comment se passe une démonstration ?": "¿Cómo es una demostración?"
 }

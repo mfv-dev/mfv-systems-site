@@ -137,8 +137,8 @@
     var time = function () { return new Date().toLocaleTimeString(window.MFV_LOCALE || 'fr-FR', { hour: '2-digit', minute: '2-digit' }); };
 
     /* Même accueil et mêmes questions rapides que l'agent déjà en place */
-    var GREETING = 'Bonjour, je réponds à vos questions sur MFV : produits, fonctionnement, commissions. Que voulez-vous savoir ?';
-    var SUGGEST = ['Combien coûtent les OTA ?', 'Que fait MFV Book ?', 'Mes outils actuels restent-ils ?'];
+    var GREETING = 'Bonjour, je réponds à vos questions sur MFV Systems : sites web, logiciels et solutions pour votre métier. Que voulez-vous savoir ?';
+    var SUGGEST = ['Que pouvez-vous faire pour mon métier ?', 'Pouvez-vous créer mon site web ?', 'Comment se passe une démonstration ?'];
     var FAIL = 'Je ne peux pas répondre pour le moment. Écrivez-nous à contact@mfv-systems.fr ou réservez un call.';
 
     function type(el, txt, done) {

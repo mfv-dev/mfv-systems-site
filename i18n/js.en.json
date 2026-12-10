@@ -35,8 +35,6 @@
 "En parler avec l’équipe": "Talk to the team",
 "Réserver un appel de 30 minutes": "Book a 30-minute call",
 "← Modifier mes réponses": "← Change my answers",
-"Bonjour, je réponds à vos questions sur MFV : produits, fonctionnement, commissions. Que voulez-vous savoir ?": "Hello, I answer your questions about MFV: products, how it works, commissions. What would you like to know?",
-"Combien coûtent les OTA ?": "How much do OTAs cost?",
 "Je ne peux pas répondre pour le moment. Écrivez-nous à contact@mfv-systems.fr ou réservez un call.": "I cannot answer right now. Write to us at contact@mfv-systems.fr or book a call.",
 "Prendre rendez-vous": "Book an appointment",
 "Réfléchit": "Thinking",
@@ -84,5 +82,9 @@
 "En savoir plus": "Learn more",
 "Refuser": "Refuse",
 "Accepter": "Accept",
-"Gérer les cookies": "Manage cookies"
+"Gérer les cookies": "Manage cookies",
+"Bonjour, je réponds à vos questions sur MFV Systems : sites web, logiciels et solutions pour votre métier. Que voulez-vous savoir ?": "Hello, I answer your questions about MFV Systems: websites, software and solutions for your business. What would you like to know?",
+"Que pouvez-vous faire pour mon métier ?": "What can you do for my business?",
+"Pouvez-vous créer mon site web ?": "Can you build my website?",
+"Comment se passe une démonstration ?": "How does a demo work?"
 }
