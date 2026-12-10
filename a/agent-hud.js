@@ -3,7 +3,7 @@
 (function () {
   if (document.getElementById('mfvLaunch')) return;
   var DEMO_URL = '/demo';           /* page de prise de rendez-vous */
-  var API = '/api/chat';
+  var API = '/api/agent', API_OLD = '/api/chat';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var css = '' +
@@ -172,6 +172,15 @@
     }
     function lock(on) { busy = on; send.disabled = on; }
 
+    /* Identifiant de conversation : gardé le temps de l'onglet seulement (aucune conservation entre visites sans consentement) */
+    function session() {
+      try {
+        var k = 'mfv_agent_session', v = sessionStorage.getItem(k);
+        if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); })); sessionStorage.setItem(k, v); }
+        return v;
+      } catch (e) { return window.__mfvSid || (window.__mfvSid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); })); }
+    }
+
     /* Appel au vrai agent (même point d'accès et même format que l'agent déjà branché) */
     function ask(q) {
       q = q.trim(); if (!q || busy) return;
@@ -186,12 +195,16 @@
           lock(false); inp.focus();
         });
       };
-      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-10) }) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      var sid = session();
+      var legacy = function () {
+        return fetch(API_OLD, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-10) }) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      };
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session: sid, message: q }) })
+        .then(function (r) { if (r.status === 429) throw new Error('rate'); if (!r.ok) return legacy(); return r.json(); })
         .then(function (j) { finish(j.reply || 'Je n\'ai pas de réponse pour le moment.', !!j.cta); })
         .catch(function () { finish(FAIL, true); });
     }
-
 
     /* Prise de rendez-vous dans l'agent : créneaux lus sur le vrai agenda (/api/slots), réservation vérifiée côté serveur (/api/book) */
     var DOW = ({ en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], es: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'] })[window.MFV_LANG] || ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
