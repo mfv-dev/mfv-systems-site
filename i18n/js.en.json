@@ -86,5 +86,20 @@
 "Bonjour, je réponds à vos questions sur MFV Systems : sites web, logiciels et solutions pour votre métier. Que voulez-vous savoir ?": "Hello, I answer your questions about MFV Systems: websites, software and solutions for your business. What would you like to know?",
 "Que pouvez-vous faire pour mon métier ?": "What can you do for my business?",
 "Pouvez-vous créer mon site web ?": "Can you build my website?",
-"Comment se passe une démonstration ?": "How does a demo work?"
+"Comment se passe une démonstration ?": "How does a demo work?",
+"Me reconnaître à ma prochaine visite": "Recognize me on my next visit",
+"Conversation conservée 30 jours pour vous répondre.": "Conversation kept for 30 days so we can reply to you.",
+"Effacer mes données": "Erase my data",
+"Confirmer l'effacement": "Confirm erasure",
+"Confidentialité": "Privacy",
+"Joindre un fichier (PDF, image, 3 Mo maximum)": "Attach a file (PDF, image, 3 MB maximum)",
+"Rebonjour ! Nous avions commencé à échanger. Souhaitez-vous reprendre là où nous en étions ?": "Welcome back! We had started talking. Would you like to pick up where we left off?",
+"Ce fichier dépasse 3 Mo. Vous pouvez l'alléger ou nous l'envoyer à contact@mfv-systems.fr.": "This file is over 3 MB. You can reduce it or send it to contact@mfv-systems.fr.",
+"Format non accepté : PDF, PNG, JPEG ou WebP uniquement.": "Format not accepted: PDF, PNG, JPEG or WebP only.",
+"Trois fichiers au maximum par message.": "Three files maximum per message.",
+"Le fichier n'a pas pu être envoyé. Réessayez.": "The file could not be sent. Please try again.",
+"Le fichier n'a pas pu être lu.": "The file could not be read.",
+"Envoi du fichier": "Sending file",
+"Votre conversation et vos fichiers ont été effacés. Si vous aviez demandé à être recontacté, écrivez à contact@mfv-systems.fr pour faire supprimer aussi cette demande.": "Your conversation and files have been erased. If you asked to be contacted, write to contact@mfv-systems.fr to have that request deleted too.",
+"L'effacement n'a pas abouti. Écrivez-nous à contact@mfv-systems.fr.": "Erasure failed. Please write to contact@mfv-systems.fr."
 }

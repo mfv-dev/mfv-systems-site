@@ -88,3 +88,14 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   hits        INT NOT NULL DEFAULT 1,
   PRIMARY KEY (key, bucket)
 );
+
+CREATE TABLE IF NOT EXISTS attachments (
+  id          UUID PRIMARY KEY,
+  conv_id     UUID NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
+  name        TEXT NOT NULL,
+  mime        TEXT NOT NULL,
+  size        INT NOT NULL,
+  blob_path   TEXT NOT NULL,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS att_conv_idx ON attachments (conv_id);

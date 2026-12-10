@@ -50,7 +50,7 @@
     '#mfvSug{display:flex;flex-wrap:wrap;gap:8px;padding:6px 22px 0}' +
     '#mfvSug button{font:400 13px G,sans-serif;color:#dcdce2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:8px 13px;cursor:pointer;transition:background .2s,border-color .2s}' +
     '#mfvSug button:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}' +
-    '#mfvForm{display:flex;align-items:center;gap:10px;margin:14px 22px 22px;background:rgba(255,255,255,.08);border-radius:99px;padding:6px 6px 6px 18px}' +
+    '#mfvForm{display:flex;align-items:center;gap:10px;margin:12px 22px 6px;background:rgba(255,255,255,.08);border-radius:99px;padding:6px 6px 6px 18px}' +
     '#mfvIn{flex:1;background:none;border:0;outline:0;color:#fff;font:400 14px G,sans-serif}' +
     '#mfvIn::placeholder{color:#8e8e95}' +
     '#mfvForm button{width:38px;height:38px;border-radius:50%;border:0;background:linear-gradient(135deg,#F4B8C5,#F7D36B 35%,#9EC3F2 70%,#C6B4F2);color:#18181c;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(198,180,242,.35);transition:transform .2s}#mfvForm button:hover{transform:scale(1.06)}' +
@@ -77,6 +77,16 @@
     '#mfvAgent #mfvSug a:hover,#mfvAgent .m.cta a:hover{background:rgba(255,255,255,.12)}' +
     '#mfvAgent .m.cta{background:none;border:0;padding:0}' +
     '#mfvAgent #mfvForm button:disabled{opacity:.5;cursor:default}' +
+    '#mfvAgent #mfvForm #mfvAtt{width:30px;height:30px;background:none;box-shadow:none;color:#b9b9c2;display:flex;align-items:center;justify-content:center;padding:0;flex:none}' +
+    '#mfvAgent #mfvForm #mfvAtt:hover{color:#fff}' +
+    '#mfvChips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 22px 0}#mfvChips:empty{display:none}' +
+    '#mfvChips span{font:400 12px G,sans-serif;color:#dcdce2;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 6px 5px 11px;display:inline-flex;gap:6px;align-items:center;max-width:100%}' +
+    '#mfvChips span b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}' +
+    '#mfvChips span button{all:unset;cursor:pointer;color:#9a9aa3;padding:0 4px;font-size:13px}' +
+    '#mfvPriv{padding:4px 22px 16px;font:400 11px/1.5 G,sans-serif;color:#8e8e95}' +
+    '#mfvPriv label{cursor:pointer;display:inline-flex;gap:6px;align-items:center}#mfvPriv input{accent-color:#9EC3F2}' +
+    '#mfvPriv button,#mfvPriv a{all:unset;cursor:pointer;color:#b9b9c2;text-decoration:underline;text-underline-offset:2px}' +
+    '#mfvPriv button:hover,#mfvPriv a:hover{color:#fff}' +
     '' +
     '@media(hover:none){#mfvIn{font-size:16px}}' +
     '#mfvAgent .hero,#mfvAgent .hb,#mfvAgent .glow{transition:all .45s cubic-bezier(.2,.8,.2,1)}' +
@@ -108,7 +118,9 @@
     '<div class="hero"><span class="glow"></span><span class="hb mb"><svg class="mb-r b" viewBox="-80 -80 160 160"><path d="M-62 0 A62 15 0 0 1 62 0" transform="rotate(-14)"/></svg><span class="mb-bg"></span><svg class="mb-f" viewBox="-50 -50 100 100"><defs><radialGradient id="vh" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#4a4562"/><stop offset=".5" stop-color="#1d1a29"/><stop offset="1" stop-color="#07060c"/></radialGradient><clipPath id="ch"><circle r="47"/></clipPath><filter id="gh" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g clip-path="url(#ch)"><g class="mb-face"><ellipse cy="2" rx="33" ry="24" fill="url(#vh)"/><ellipse cx="-11" cy="-10" rx="13" ry="4" fill="#fff" opacity=".22"/><g class="mb-eyes" filter="url(#gh)"><ellipse cx="-11.5" cy="2" rx="4" ry="5.2" fill="#FFF1D9"/><ellipse cx="11.5" cy="2" rx="4" ry="5.2" fill="#FFF1D9"/></g></g></g></svg><img class="mb-s" src="/a/bulle_ia.png" alt=""><svg class="mb-r f" viewBox="-80 -80 160 160"><path d="M62 0 A62 15 0 0 1 -62 0" transform="rotate(-14)"/></svg></span><span class="mst" id="hS"><i></i>En ligne</span></div>' +
     '<div id="mfvMsgs" aria-live="polite"></div>' +
     '<div id="mfvSug"></div>' +
-    '<form id="mfvForm" autocomplete="off"><input id="mfvIn" placeholder="Votre message" aria-label="Votre message" maxlength="400"><button type="submit" id="mfvSend" aria-label="Envoyer">↑</button></form>' +
+    '<div id="mfvChips"></div>' +
+    '<form id="mfvForm" autocomplete="off"><button type="button" id="mfvAtt" aria-label="Joindre un fichier (PDF, image, 3 Mo maximum)" title="Joindre un fichier (PDF, image, 3 Mo maximum)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button><input type="file" id="mfvFile" accept="application/pdf,image/png,image/jpeg,image/webp" hidden><input id="mfvIn" placeholder="Votre message" aria-label="Votre message" maxlength="2000"><button type="submit" id="mfvSend" aria-label="Envoyer">↑</button></form>' +
+    '<div id="mfvPriv"><label><input type="checkbox" id="mfvKeep"> Me reconnaître à ma prochaine visite</label><br>Conversation conservée 30 jours pour vous répondre. <button type="button" id="mfvErase">Effacer mes données</button> · <a href="/confidentialite" target="_blank" rel="noopener">Confidentialité</a></div>' +
     '</div>';
 
   function mount() {
@@ -180,20 +192,30 @@
     }
     function lock(on) { busy = on; send.disabled = on; }
 
-    /* Identifiant de conversation : gardé le temps de l'onglet seulement (aucune conservation entre visites sans consentement) */
+    /* Identifiant de conversation : gardé le temps de l'onglet. Il n'est gardé entre deux visites que si le visiteur l'a demandé (case « Me reconnaître »). */
+    var SK = 'mfv_agent_session';
+    function newId() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }); }
     function session() {
       try {
-        var k = 'mfv_agent_session', v = sessionStorage.getItem(k);
-        if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); })); sessionStorage.setItem(k, v); }
+        var v = localStorage.getItem(SK) || sessionStorage.getItem(SK);
+        if (!v) { v = newId(); sessionStorage.setItem(SK, v); }
         return v;
-      } catch (e) { return window.__mfvSid || (window.__mfvSid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); })); }
+      } catch (e) { return window.__mfvSid || (window.__mfvSid = newId()); }
+    }
+    function post(path, body) { return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._ok = r.ok; return j; }); }); }
+    var pending = [], uploading = false;
+    function renderChips() {
+      var c = document.getElementById('mfvChips'); c.innerHTML = '';
+      pending.forEach(function (f, i) { var sp = document.createElement('span'); var b = document.createElement('b'); b.textContent = f.name; var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Retirer ' + f.name); x.textContent = '✕'; x.onclick = function () { pending.splice(i, 1); renderChips(); }; sp.appendChild(b); sp.appendChild(x); c.appendChild(sp); });
     }
 
     /* Appel au vrai agent (même point d'accès et même format que l'agent déjà branché) */
     function ask(q) {
-      q = q.trim(); if (!q || busy) return;
+      q = q.trim(); if ((!q && !pending.length) || busy || uploading) return;
+      var files = pending.slice(); pending = []; renderChips();
+      var shown = q || ('Fichier joint : ' + files.map(function (f) { return f.name; }).join(', '));
       lock(true); suggestions(false); box.classList.add('compact');
-      add(q, 'u'); history.push({ role: 'user', content: q });
+      add(q ? q + (files.length ? '\n(Fichier joint : ' + files.map(function (f) { return f.name; }).join(', ') + ')' : '') : shown, 'u'); history.push({ role: 'user', content: q || shown });
       think(true);
       var finish = function (text, cta) {
         think(false);
@@ -208,7 +230,7 @@
         return fetch(API_OLD, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-10) }) })
           .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
       };
-      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session: sid, message: q }) })
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session: sid, message: q, attachments: files.map(function (f) { return f.id; }) }) })
         .then(function (r) { if (r.status === 429) throw new Error('rate'); if (!r.ok) return legacy(); return r.json(); })
         .then(function (j) { finish(j.reply || 'Je n\'ai pas de réponse pour le moment.', !!j.cta); })
         .catch(function () { finish(FAIL, true); });
@@ -258,11 +280,70 @@
     }
     msgs.addEventListener('click', function (e) { var a = e.target.closest('[data-rdv]'); if (a) { e.preventDefault(); startBooking(); } });
 
+    /* Fichiers joints */
+    var fileIn = document.getElementById('mfvFile');
+    document.getElementById('mfvAtt').addEventListener('click', function () { if (!busy && !uploading) fileIn.click(); });
+    fileIn.addEventListener('change', function () {
+      var f = fileIn.files && fileIn.files[0]; fileIn.value = ''; if (!f) return;
+      if (f.size > 3000000) return say('Ce fichier dépasse 3 Mo. Vous pouvez l\'alléger ou nous l\'envoyer à contact@mfv-systems.fr.');
+      if (!/^(application\/pdf|image\/(png|jpeg|webp))$/.test(f.type)) return say('Format non accepté : PDF, PNG, JPEG ou WebP uniquement.');
+      if (pending.length >= 3) return say('Trois fichiers au maximum par message.');
+      uploading = true; send.disabled = true; hS.innerHTML = '<i></i>Envoi du fichier';
+      var rd = new FileReader();
+      rd.onload = function () {
+        post('/api/agent-upload', { session: session(), name: f.name, data: String(rd.result) }).then(function (j) {
+          uploading = false; send.disabled = busy; hS.innerHTML = '<i></i>En ligne';
+          if (j.ok) { pending.push({ id: j.id, name: j.name }); renderChips(); inp.focus(); } else say(j.message || 'Le fichier n\'a pas pu être envoyé.');
+        }).catch(function () { uploading = false; send.disabled = busy; hS.innerHTML = '<i></i>En ligne'; say('Le fichier n\'a pas pu être envoyé. Réessayez.'); });
+      };
+      rd.onerror = function () { uploading = false; send.disabled = busy; say('Le fichier n\'a pas pu être lu.'); };
+      rd.readAsDataURL(f);
+    });
+
+    /* Confidentialité : reconnaissance à la prochaine visite, effacement */
+    var keep = document.getElementById('mfvKeep'), erase = document.getElementById('mfvErase');
+    try { keep.checked = !!localStorage.getItem(SK); } catch (e) {}
+    keep.addEventListener('change', function () {
+      var id = session();
+      try {
+        if (keep.checked) { localStorage.setItem(SK, id); } else { localStorage.removeItem(SK); sessionStorage.setItem(SK, id); }
+      } catch (e) {}
+      post('/api/agent', { session: id, action: 'consent', value: keep.checked });
+    });
+    var eraseArmed = null;
+    erase.addEventListener('click', function () {
+      if (!eraseArmed) { erase.textContent = 'Confirmer l\'effacement'; eraseArmed = setTimeout(function () { eraseArmed = null; erase.textContent = 'Effacer mes données'; }, 5000); return; }
+      clearTimeout(eraseArmed); eraseArmed = null; erase.textContent = 'Effacer mes données';
+      var id = session();
+      post('/api/agent', { session: id, action: 'delete' }).then(function (j) {
+        try { localStorage.removeItem(SK); sessionStorage.removeItem(SK); } catch (e) {}
+        keep.checked = false; history = []; pending = []; renderChips(); msgs.innerHTML = ''; box.classList.remove('compact');
+        say(j._ok ? 'Votre conversation et vos fichiers ont été effacés. Si vous aviez demandé à être recontacté, écrivez à contact@mfv-systems.fr pour faire supprimer aussi cette demande.' : 'L\'effacement n\'a pas abouti. Écrivez-nous à contact@mfv-systems.fr.');
+      });
+    });
+    function restore(done) {
+      var has = false; try { has = !!localStorage.getItem(SK); } catch (e) {}
+      if (!has) return done(false);
+      post('/api/agent', { session: session(), action: 'history' }).then(function (j) {
+        var m = j.messages || [];
+        if (!m.length) return done(false);
+        m.forEach(function (x) {
+          var d = document.createElement('div'); d.className = 'm ' + (x.role === 'user' ? 'u' : 'a');
+          d.innerHTML = x.role === 'user' ? '' : fmt(x.content); if (x.role === 'user') d.textContent = x.content;
+          msgs.appendChild(d); history.push({ role: x.role, content: x.content });
+        });
+        box.classList.add('compact'); msgs.scrollTop = 1e6; done(true);
+      }).catch(function () { done(false); });
+    }
+
     function open() {
       box.classList.add('on'); box.setAttribute('aria-hidden', 'false'); launch.setAttribute('aria-expanded', 'true'); launch.classList.add('hide');
       if (!started) {
         started = true;
-        setTimeout(function () { think(true); setTimeout(function () { think(false); add(GREETING, 'a', function () { if (!history.length) suggestions(true); }); }, 900); }, 500);
+        restore(function (back) {
+          if (back) { add('Rebonjour ! Nous avions commencé à échanger. Souhaitez-vous reprendre là où nous en étions ?', 'a'); return; }
+          setTimeout(function () { think(true); setTimeout(function () { think(false); add(GREETING, 'a', function () { if (!history.length) suggestions(true); }); }, 900); }, 500);
+        });
       }
       setTimeout(function () { inp.focus({ preventScroll: true }); }, 600);
     }

@@ -1,6 +1,7 @@
 // Administration de l'agent : connaissances, réglages, statistiques. Accès par mot de passe (variable AGENT_ADMIN_PASSWORD).
 const crypto = require('crypto');
 const { sql } = require('../lib/db');
+const files = require('../lib/files');
 
 const TTL = 12 * 3600; // secondes
 const secret = () => process.env.AGENT_ADMIN_SECRET || '';
@@ -23,6 +24,21 @@ const slugify = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'GET') {
+    if (!valid(req)) return res.status(401).json({ error: 'auth' });
+    const id = String((req.query && req.query.file) || '');
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return res.status(400).json({ error: 'id' });
+    try {
+      const r = (await sql().query('SELECT name,mime,blob_path FROM attachments WHERE id=$1', [id]))[0];
+      if (!r) return res.status(404).json({ error: 'absent' });
+      const buf = await files.read(r.blob_path);
+      if (!buf) return res.status(404).json({ error: 'absent' });
+      res.setHeader('Content-Type', r.mime);
+      res.setHeader('Content-Disposition', 'attachment; filename="' + r.name.replace(/"/g, '') + '"');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      return res.status(200).send(buf);
+    } catch (e) { return res.status(500).json({ error: 'server' }); }
+  }
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'method' }); }
   let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } } b = b || {};
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
@@ -87,6 +103,8 @@ module.exports = async (req, res) => {
         const budget = Number((await q.query("SELECT value FROM settings WHERE key='monthly_budget_usd'"))[0]?.value ?? 50);
         return res.status(200).json({ conv, cost, byRoute, unanswered, leads, budget });
       }
+      case 'files_list':
+        return res.status(200).json({ items: await q.query('SELECT id,name,mime,size,conv_id,created_at FROM attachments ORDER BY created_at DESC LIMIT 50') });
       case 'unanswered_resolve':
         await q.query('UPDATE unanswered SET resolved=TRUE WHERE id=$1', [b.id]);
         return res.status(200).json({ ok: true });
