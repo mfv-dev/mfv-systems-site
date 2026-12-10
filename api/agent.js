@@ -108,7 +108,7 @@ module.exports = async (req, res) => {
     let out, acc = { input_tokens: 0, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, output_tokens: 0 }, totalCost = 0, convo = msgs;
     try {
       for (let round = 0; round < 4; round++) {
-        out = await llm.complete({ model, system, messages: convo, tools: tools.DEFS, maxTokens: r.route === 'premium' ? 900 : 500 });
+        out = await llm.complete({ model, system, messages: convo, tools: tools.DEFS, maxTokens: r.route === 'premium' ? 1500 : 600 });
         for (const k of Object.keys(acc)) acc[k] += out.usage[k] || 0;
         totalCost += out.costUsd;
         const calls = (out.content || []).filter((b) => b.type === 'tool_use');
@@ -136,6 +136,11 @@ module.exports = async (req, res) => {
     }
     if (!out.text) return res.status(502).json({ error: 'empty' });
     if (!toolOk && CLAIM.test(out.text)) out.text = HONEST;
+    // Réponse arrêtée par la limite de longueur : on coupe à la dernière phrase complète plutôt qu'en plein mot.
+    if (out.stopReason === 'max_tokens') {
+      const cut = Math.max(out.text.lastIndexOf('. '), out.text.lastIndexOf('.\n'), out.text.lastIndexOf('? '), out.text.lastIndexOf('!\n'), out.text.lastIndexOf('\n\n'));
+      if (cut > out.text.length * 0.5) out.text = out.text.slice(0, cut + 1).trim();
+    }
     out.usage = acc; out.costUsd = totalCost;
 
     const raw = out.text;
