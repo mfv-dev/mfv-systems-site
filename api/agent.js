@@ -1,0 +1,95 @@
+// Agent conversationnel MFV : conversation, mémoire de session, base de connaissances, routage, coûts.
+// Remplace progressivement api/chat.js (qui reste en place tant que cet agent n'est pas validé).
+const { sql } = require('../lib/db');
+const kb = require('../lib/kb');
+const llm = require('../lib/llm');
+const { build } = require('../lib/prompt');
+const { route } = require('../lib/router');
+const crypto = require('crypto');
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const MAX_MSG_CHARS = 2000;
+const MAX_TURNS = 80;          // messages visiteur par conversation
+const RATE = { windowMin: 10, perIp: 30 };
+
+const clean = (t) => String(t || '').replace(/\[\[(CTA|HUMAN|UNSURE)\]\]/g, '').replace(/\s*[—–]\s*/g, ', ').trim();
+
+async function setting(q, key, fallback) {
+  const r = await q.query('SELECT value FROM settings WHERE key=$1', [key]);
+  return r.length ? r[0].value : fallback;
+}
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'method' }); }
+  let body = req.body;
+  if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
+  body = body || {};
+  const session = String(body.session || '');
+  const message = String(body.message || '').trim().slice(0, MAX_MSG_CHARS);
+  if (!UUID.test(session)) return res.status(400).json({ error: 'session' });
+  if (!message) return res.status(400).json({ error: 'empty' });
+
+  let q;
+  try { q = sql(); } catch (e) { return res.status(503).json({ error: 'unavailable' }); }
+
+  try {
+    // Limitation de débit en base (par adresse, par tranche de 10 minutes)
+    const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
+    const key = crypto.createHash('sha256').update(ip).digest('hex').slice(0, 24);
+    const bucket = Math.floor(Date.now() / (RATE.windowMin * 60000));
+    const rl = await q.query('INSERT INTO rate_limits (key,bucket) VALUES ($1,$2) ON CONFLICT (key,bucket) DO UPDATE SET hits = rate_limits.hits + 1 RETURNING hits', [key, bucket]);
+    if (rl[0].hits > RATE.perIp) return res.status(429).json({ error: 'rate' });
+
+    // Conversation (créée à la première visite, jamais lue par un autre visiteur : l'identifiant est le secret)
+    await q.query('INSERT INTO conversations (id) VALUES ($1) ON CONFLICT (id) DO NOTHING', [session]);
+    const conv = (await q.query('SELECT id, messages_count, deleted_at FROM conversations WHERE id=$1', [session]))[0];
+    if (conv.deleted_at) return res.status(410).json({ error: 'deleted' });
+    const hist = await q.query('SELECT role, content FROM messages WHERE conv_id=$1 ORDER BY id DESC LIMIT 20', [session]);
+    hist.reverse();
+    const userTurns = hist.filter((m) => m.role === 'user').length;
+    if (userTurns >= MAX_TURNS) return res.status(200).json({ reply: 'Cette conversation est très longue. Pour aller plus loin, le plus simple est d\'échanger directement avec l\'équipe.', cta: true });
+
+    // Budget mensuel
+    const budget = Number(await setting(q, 'monthly_budget_usd', 50));
+    const spent = Number((await q.query("SELECT COALESCE(SUM(cost_usd),0) s FROM messages WHERE created_at >= date_trunc('month', now())"))[0].s);
+    const ratio = budget > 0 ? spent / budget : 0;
+    if (ratio >= 1.25) return res.status(200).json({ reply: 'Je ne suis pas disponible pour le moment. Écrivez-nous à contact@mfv-systems.fr ou réservez un échange de 30 minutes avec l\'équipe.', cta: true, degraded: true });
+
+    const r = route({ message, turns: userTurns, budgetRatio: ratio });
+    const models = {
+      economy: await setting(q, 'model_economy', 'claude-haiku-5-5'),
+      premium: await setting(q, 'model_premium', 'claude-sonnet-5-5')
+    };
+    const model = models[r.route];
+
+    const [coreKb, found] = await Promise.all([kb.core(), kb.search(message + ' ' + hist.slice(-2).map((m) => m.content).join(' '))]);
+    const system = build({ coreKb, found });
+    const msgs = hist.map((m) => ({ role: m.role, content: m.content })).concat([{ role: 'user', content: message }]);
+
+    let out;
+    try { out = await llm.complete({ model, system, messages: msgs, maxTokens: r.route === 'premium' ? 900 : 500 }); }
+    catch (e) {
+      await q.query('INSERT INTO action_log (conv_id,actor,action,ok,detail) VALUES ($1,$2,$3,$4,$5)', [session, 'agent', 'llm_call', false, String(e.message).slice(0, 300)]);
+      return res.status(502).json({ error: 'upstream' });
+    }
+    if (!out.text) return res.status(502).json({ error: 'empty' });
+
+    const raw = out.text;
+    const flags = { cta: /\[\[CTA\]\]/.test(raw), human: /\[\[HUMAN\]\]/.test(raw), unsure: /\[\[UNSURE\]\]/.test(raw) };
+    const reply = clean(raw);
+    const u = out.usage;
+
+    await q.query('INSERT INTO messages (conv_id,role,content) VALUES ($1,$2,$3)', [session, 'user', message]);
+    await q.query('INSERT INTO messages (conv_id,role,content,model,route,tokens_in,tokens_out,cost_usd) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)',
+      [session, 'assistant', reply, model, r.route, (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), u.output_tokens || 0, out.costUsd]);
+    await q.query('UPDATE conversations SET last_at=now(), messages_count=messages_count+2, tokens_in=tokens_in+$2, tokens_out=tokens_out+$3, cost_usd=cost_usd+$4 WHERE id=$1',
+      [session, (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), u.output_tokens || 0, out.costUsd]);
+    if (flags.unsure) await q.query('INSERT INTO unanswered (conv_id,question) VALUES ($1,$2)', [session, message.slice(0, 500)]);
+
+    return res.status(200).json({ reply, cta: flags.cta || flags.human, human: flags.human, route: r.route });
+  } catch (e) {
+    try { await q.query('INSERT INTO action_log (conv_id,actor,action,ok,detail) VALUES (NULL,$1,$2,$3,$4)', ['agent', 'agent_error', false, String(e.message).slice(0, 300)]); } catch (_) {}
+    return res.status(500).json({ error: 'server' });
+  }
+};

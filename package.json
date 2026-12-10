@@ -3,6 +3,7 @@
   "private": true,
   "description": "Site vitrine MFV Systems. Les pages sont statiques, seule la fonction api/lead.js tourne côté serveur.",
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "nodemailer": "^6.9.14"
   },
   "scripts": {
