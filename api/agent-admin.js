@@ -79,11 +79,11 @@ module.exports = async (req, res) => {
       }
       case 'stats': {
         const one = async (sqlText) => (await q.query(sqlText))[0];
-        const conv = await one("SELECT count(*)::int total, count(*) FILTER (WHERE created_at >= now() - interval '7 days')::int week, count(*) FILTER (WHERE messages_count >= 4)::int engaged FROM conversations WHERE deleted_at IS NULL");
-        const cost = await one("SELECT COALESCE(sum(cost_usd),0)::float month, count(*)::int answers FROM messages WHERE role='assistant' AND created_at >= date_trunc('month', now())");
-        const byRoute = await q.query("SELECT route, count(*)::int n, COALESCE(sum(cost_usd),0)::float cost FROM messages WHERE role='assistant' AND created_at >= date_trunc('month', now()) GROUP BY route");
+        const conv = await one("SELECT count(*)::int AS total, (count(*) FILTER (WHERE created_at >= now() - interval '7 days'))::int AS week, (count(*) FILTER (WHERE messages_count >= 4))::int AS engaged FROM conversations WHERE deleted_at IS NULL");
+        const cost = await one("SELECT COALESCE(sum(cost_usd),0)::float AS month, count(*)::int AS answers FROM messages WHERE role='assistant' AND created_at >= date_trunc('month', now())");
+        const byRoute = await q.query("SELECT route, count(*)::int AS n, COALESCE(sum(cost_usd),0)::float AS cost FROM messages WHERE role='assistant' AND created_at >= date_trunc('month', now()) GROUP BY route");
         const unanswered = await q.query('SELECT id, question, created_at FROM unanswered WHERE NOT resolved ORDER BY id DESC LIMIT 30');
-        const leads = await one('SELECT count(*)::int n FROM leads');
+        const leads = await one('SELECT count(*)::int AS n FROM leads');
         const budget = Number((await q.query("SELECT value FROM settings WHERE key='monthly_budget_usd'"))[0]?.value ?? 50);
         return res.status(200).json({ conv, cost, byRoute, unanswered, leads, budget });
       }
